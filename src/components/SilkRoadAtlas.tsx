@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import {
   Anchor,
-  Compass,
   Minus,
   Mountain,
+  MousePointerClick,
   Pause,
   Play,
   Plus,
@@ -17,7 +17,12 @@ import {
   SILK_ROAD_STOPS,
   SilkRoadStop,
 } from '../data/tradeData';
-import { buildGraticuleGeoJson, getWorldCountries110m, interpolatePath } from '../utils/geoData';
+import {
+  buildGraticuleGeoJson,
+  interpolatePath,
+  loadWorldCountries110m,
+} from '../utils/geoData';
+import { MuseumImage } from './MuseumImage';
 
 type RouteFilter = 'both' | 'land' | 'maritime';
 
@@ -36,6 +41,7 @@ export const SilkRoadAtlas: React.FC = () => {
   const [filter, setFilter] = useState<RouteFilter>('both');
   const [selectedStop, setSelectedStop] = useState<SilkRoadStop>(SILK_ROAD_STOPS[0]);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [wheelZoomEnabled, setWheelZoomEnabled] = useState(false);
 
   const landPts = useMemo(() => interpolatePath(SILK_LAND_PATH, 16), []);
   const seaPts = useMemo(() => interpolatePath(SILK_MARITIME_PATH, 16), []);
@@ -44,6 +50,7 @@ export const SilkRoadAtlas: React.FC = () => {
     const container = mapContainerRef.current;
     if (!container || mapRef.current) return;
 
+    let cancelled = false;
     const map = L.map(container, {
       center: [26, 72],
       zoom: 3,
@@ -51,9 +58,11 @@ export const SilkRoadAtlas: React.FC = () => {
       maxZoom: 7,
       zoomControl: false,
       attributionControl: false,
+      scrollWheelZoom: false,
     });
     mapRef.current = map;
 
+    const baseGroup = L.layerGroup().addTo(map);
     L.geoJSON(buildGraticuleGeoJson(15), {
       style: {
         color: '#D6A84F',
@@ -62,18 +71,26 @@ export const SilkRoadAtlas: React.FC = () => {
         dashArray: '3 5',
       },
       interactive: false,
-    }).addTo(map);
+    }).addTo(baseGroup);
 
-    L.geoJSON(getWorldCountries110m(), {
-      style: {
-        fillColor: '#152F4A',
-        fillOpacity: 0.95,
-        color: '#D6A84F',
-        weight: 0.65,
-        opacity: 0.35,
-      },
-      interactive: false,
-    }).addTo(map);
+    loadWorldCountries110m()
+      .then((world) => {
+        if (cancelled || !mapRef.current) return;
+        const landLayer = L.geoJSON(world, {
+          style: {
+            fillColor: '#152F4A',
+            fillOpacity: 0.95,
+            color: '#D6A84F',
+            weight: 0.65,
+            opacity: 0.35,
+          },
+          interactive: false,
+        }).addTo(baseGroup);
+        landLayer.bringToBack();
+      })
+      .catch(() => {
+        // Fallback graticule + route overlays remain interactive
+      });
 
     const groups = {
       landRoute: L.layerGroup().addTo(map),
@@ -84,7 +101,6 @@ export const SilkRoadAtlas: React.FC = () => {
     };
     layersRef.current = groups;
 
-    // Land Silk Road polyline (Terracotta / Crimson #B65A4A)
     L.polyline(landPts, {
       color: '#B65A4A',
       weight: 3,
@@ -92,7 +108,6 @@ export const SilkRoadAtlas: React.FC = () => {
       dashArray: '7 5',
     }).addTo(groups.landRoute);
 
-    // Maritime Silk Road polyline (Teal #4D9A96)
     L.polyline(seaPts, {
       color: '#4D9A96',
       weight: 3,
@@ -108,7 +123,7 @@ export const SilkRoadAtlas: React.FC = () => {
       const marker = L.marker(stop.coords, {
         icon: L.divIcon({
           className: '',
-          html: `<button type="button" style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;background:#071426;border:2px solid ${color};color:#F8F5EE;font-weight:700;font-size:11px;cursor:pointer;">${stop.number}</button>`,
+          html: `<button type="button" aria-label="${stop.number}. ${stop.name}" style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;background:#071426;border:2px solid ${color};color:#F8F5EE;font-weight:700;font-size:11px;cursor:pointer;">${stop.number}</button>`,
           iconSize: [26, 26],
           iconAnchor: [13, 13],
         }),
@@ -129,7 +144,6 @@ export const SilkRoadAtlas: React.FC = () => {
       markerMapRef.current.set(stop.id, marker);
     });
 
-    // Animated caravan & maritime ship markers
     const caravan = L.marker(landPts[0], {
       interactive: false,
       icon: L.divIcon({
@@ -153,6 +167,7 @@ export const SilkRoadAtlas: React.FC = () => {
     let rafId = 0;
     const start = performance.now();
     const step = (now: number) => {
+      if (cancelled) return;
       const elapsed = (now - start) / 1000;
       const pLand = (elapsed * 0.05) % 1;
       const pSea = (elapsed * 0.06 + 0.3) % 1;
@@ -166,8 +181,15 @@ export const SilkRoadAtlas: React.FC = () => {
     };
     rafId = requestAnimationFrame(step);
 
+    const resizeObserver = new ResizeObserver(() => {
+      if (!cancelled) map.invalidateSize();
+    });
+    resizeObserver.observe(container);
+
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
       layersRef.current = null;
@@ -175,7 +197,13 @@ export const SilkRoadAtlas: React.FC = () => {
     };
   }, [landPts, seaPts]);
 
-  // Filter Land / Sea / Both
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (wheelZoomEnabled) map.scrollWheelZoom.enable();
+    else map.scrollWheelZoom.disable();
+  }, [wheelZoomEnabled]);
+
   useEffect(() => {
     const map = mapRef.current;
     const groups = layersRef.current;
@@ -194,7 +222,6 @@ export const SilkRoadAtlas: React.FC = () => {
     });
   }, [filter]);
 
-  // Highlight active marker
   useEffect(() => {
     SILK_ROAD_STOPS.forEach((stop) => {
       const marker = markerMapRef.current.get(stop.id);
@@ -204,7 +231,7 @@ export const SilkRoadAtlas: React.FC = () => {
       marker.setIcon(
         L.divIcon({
           className: '',
-          html: `<button type="button" style="display:flex;align-items:center;justify-content:center;width:${
+          html: `<button type="button" aria-label="${stop.number}. ${stop.name}" style="display:flex;align-items:center;justify-content:center;width:${
             isSelected ? 32 : 26
           }px;height:${
             isSelected ? 32 : 26
@@ -222,7 +249,6 @@ export const SilkRoadAtlas: React.FC = () => {
     });
   }, [selectedStop]);
 
-  // Play journey across filtered stops
   useEffect(() => {
     if (!isPlaying) return;
     const pool =
@@ -255,7 +281,7 @@ export const SilkRoadAtlas: React.FC = () => {
   return (
     <section
       id="silk-road"
-      className="py-20 md:py-28 bg-[#102A43] text-[#F8F5EE] border-t border-[#D6A84F]/20"
+      className="py-16 md:py-28 bg-[#102A43] text-[#F8F5EE] border-t border-[#D6A84F]/20"
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -275,7 +301,6 @@ export const SilkRoadAtlas: React.FC = () => {
           </p>
         </div>
 
-        {/* Controls & Filters */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-[#F1E8D5]/15">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -307,10 +332,23 @@ export const SilkRoadAtlas: React.FC = () => {
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Map</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setWheelZoomEnabled((v) => !v)}
+              aria-pressed={wheelZoomEnabled}
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                wheelZoomEnabled
+                  ? 'bg-[#4D9A96] text-[#071426] border-[#4D9A96] font-semibold'
+                  : 'bg-transparent text-[#F1E8D5]/70 border-[#F1E8D5]/20 hover:text-[#F8F5EE]'
+              }`}
+            >
+              <MousePointerClick className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{wheelZoomEnabled ? 'Wheel Zoom On' : 'Wheel Zoom Off'}</span>
+            </button>
           </div>
 
-          {/* Route System Filter */}
-          <div className="flex items-center gap-1 p-1 bg-[#071426] rounded border border-[#D6A84F]/25">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#071426] rounded border border-[#D6A84F]/25">
             {(
               [
                 { id: 'both', label: 'Compare Both Routes' },
@@ -339,17 +377,19 @@ export const SilkRoadAtlas: React.FC = () => {
           </div>
         </div>
 
-        {/* Map & Details */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
-          <div className="lg:col-span-7 xl:col-span-8 relative min-h-[440px] lg:min-h-[540px] rounded border border-[#D6A84F]/30 overflow-hidden bg-[#071426]">
-            <div ref={mapContainerRef} className="w-full h-full min-h-[440px] lg:min-h-[540px]" />
+          <div className="lg:col-span-7 xl:col-span-8 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] rounded border border-[#D6A84F]/30 overflow-hidden bg-[#071426]">
+            <div
+              ref={mapContainerRef}
+              className="w-full h-full min-h-[340px] sm:min-h-[440px] lg:min-h-[540px]"
+            />
 
             <div className="absolute top-4 right-4 z-[400] flex flex-col gap-1.5">
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomIn()}
                 aria-label="Zoom in Silk Road map"
-                className="w-9 h-9 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -357,13 +397,13 @@ export const SilkRoadAtlas: React.FC = () => {
                 type="button"
                 onClick={() => mapRef.current?.zoomOut()}
                 aria-label="Zoom out Silk Road map"
-                className="w-9 h-9 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="absolute bottom-4 left-4 z-[400] bg-[#071426]/95 border border-[#D6A84F]/30 rounded px-3.5 py-2.5 text-xs text-[#F1E8D5] flex flex-wrap gap-4">
+            <div className="hidden sm:flex absolute bottom-4 left-4 z-[400] bg-[#071426]/95 border border-[#D6A84F]/30 rounded px-3.5 py-2.5 text-xs text-[#F1E8D5] flex-wrap gap-4">
               <span className="inline-flex items-center gap-2">
                 <span className="w-5 border-t-2 border-dashed border-[#B65A4A]" />
                 Land Silk Road (1–8)
@@ -375,7 +415,6 @@ export const SilkRoadAtlas: React.FC = () => {
             </div>
           </div>
 
-          {/* Info Panel */}
           <aside className="lg:col-span-5 xl:col-span-4 bg-[#071426] border border-[#D6A84F]/25 rounded p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-xs mb-2">
@@ -399,7 +438,7 @@ export const SilkRoadAtlas: React.FC = () => {
               <p className="text-xs text-[#D6A84F] mb-4">{selectedStop.region}</p>
 
               <div className="mb-5 rounded overflow-hidden border border-[#D6A84F]/25">
-                <img
+                <MuseumImage
                   src={
                     selectedStop.type === 'land'
                       ? MUSEUM_ASSETS.silkCaravan
@@ -410,7 +449,7 @@ export const SilkRoadAtlas: React.FC = () => {
                       ? 'Silk Road desert merchant caravan'
                       : 'Maritime trading ship navigating sea corridor'
                   }
-                  referrerPolicy="no-referrer"
+                  caption={selectedStop.name}
                   className="w-full h-36 object-cover"
                 />
               </div>
@@ -441,7 +480,6 @@ export const SilkRoadAtlas: React.FC = () => {
               </div>
             </div>
 
-            {/* Numbered Grid Selector */}
             <div className="mt-6 pt-4 border-t border-[#F1E8D5]/15">
               <div className="grid grid-cols-7 gap-1.5">
                 {SILK_ROAD_STOPS.map((stop) => {
@@ -460,7 +498,7 @@ export const SilkRoadAtlas: React.FC = () => {
                         mapRef.current?.panTo(stop.coords, { animate: true });
                       }}
                       title={`${stop.number}. ${stop.name}`}
-                      className={`py-1.5 text-xs font-mono tabular-nums rounded border transition-colors ${
+                      className={`py-2 text-xs font-mono tabular-nums rounded border transition-colors ${
                         hidden
                           ? 'opacity-25 border-[#F1E8D5]/10 cursor-not-allowed'
                           : active
@@ -479,7 +517,6 @@ export const SilkRoadAtlas: React.FC = () => {
           </aside>
         </div>
 
-        {/* Visual Comparison: Land vs Maritime Silk Road */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-[#071426]/85 border border-[#B65A4A]/45 rounded p-6">
             <div className="flex items-center gap-2.5 text-[#B65A4A] mb-3">

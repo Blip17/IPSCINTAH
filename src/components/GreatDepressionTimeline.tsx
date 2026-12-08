@@ -153,7 +153,7 @@ export const GreatDepressionTimeline: React.FC = () => {
             </div>
 
             <div className="h-64 bg-[#F8F5EE] p-3 rounded border border-[#071426]/10">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={220}>
                 <AreaChart data={chartData} margin={{ top: 10, right: 16, left: -12, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(7,20,38,0.1)" />
                   <XAxis dataKey="name" tick={{ fill: '#071426', fontSize: 10 }} />

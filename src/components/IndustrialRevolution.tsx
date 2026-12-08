@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Cog, Factory, Flame, Globe2 } from 'lucide-react';
 import { INDUSTRIAL_NODES, MUSEUM_ASSETS } from '../data/tradeData';
+import { MuseumImage } from './MuseumImage';
 
 const TRANSFORMATION_STAGES = [
   {
@@ -78,10 +79,10 @@ export const IndustrialRevolution: React.FC = () => {
 
           <div className="lg:col-span-6">
             <figure className="rounded overflow-hidden border border-[#D6A84F]/30 bg-[#102A43]">
-              <img
+              <MuseumImage
                 src={MUSEUM_ASSETS.industrialMill}
                 alt="Archival illustration of an 18th-century British steam-powered mill and coal carts"
-                referrerPolicy="no-referrer"
+                caption="18th-Century British Steam-Powered Mill"
                 className="w-full h-64 sm:h-72 object-cover"
               />
               <figcaption className="px-4 py-2.5 text-xs font-serif italic text-[#F1E8D5]/75 border-t border-[#D6A84F]/15">
@@ -179,22 +180,23 @@ export const IndustrialRevolution: React.FC = () => {
                 />
 
                 {/* Animated rotating gear inside steam engine */}
-                <motion.g
-                  style={{ originX: '390px', originY: '165px' }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-                >
-                  <circle
-                    cx="390"
-                    cy="165"
-                    r="42"
-                    fill="none"
-                    stroke="#D6A84F"
-                    strokeOpacity="0.3"
-                    strokeWidth="2"
-                    strokeDasharray="8 6"
-                  />
-                </motion.g>
+                <g transform="translate(390, 165)">
+                  <motion.g
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+                  >
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="42"
+                      fill="none"
+                      stroke="#D6A84F"
+                      strokeOpacity="0.3"
+                      strokeWidth="2"
+                      strokeDasharray="8 6"
+                    />
+                  </motion.g>
+                </g>
 
                 {/* Interactive Nodes */}
                 {INDUSTRIAL_NODES.map((node) => {

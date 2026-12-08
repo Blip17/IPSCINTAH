@@ -148,7 +148,7 @@ export const TradePoliciesLab: React.FC = () => {
               <div className="text-xs text-[#071426]/70 mb-2">
                 Border Quota Gate (10 Foreign Shipments Arriving)
               </div>
-              <div className="grid grid-cols-10 gap-1.5">
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
                 {Array.from({ length: 10 }).map((_, idx) => {
                   const allowed = idx < Math.round(quotaCap / 10);
                   return (
@@ -500,19 +500,19 @@ export const TradePoliciesLab: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 h-72 bg-[#102A43]/60 p-4 rounded border border-[#F1E8D5]/10">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={240}>
                 <BarChart
                   data={comparisonData}
                   layout="vertical"
-                  margin={{ top: 8, right: 20, left: 20, bottom: 8 }}
+                  margin={{ top: 8, right: 14, left: 0, bottom: 8 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(241,232,213,0.12)" />
                   <XAxis type="number" domain={[0, 100]} tick={{ fill: '#F1E8D5', fontSize: 11 }} />
                   <YAxis
                     type="category"
                     dataKey="metric"
-                    width={145}
-                    tick={{ fill: '#F8F5EE', fontSize: 11 }}
+                    width={122}
+                    tick={{ fill: '#F8F5EE', fontSize: 10.5 }}
                   />
                   <Tooltip
                     contentStyle={{

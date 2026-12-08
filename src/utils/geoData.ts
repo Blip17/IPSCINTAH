@@ -1,15 +1,18 @@
 import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { FeatureCollection, GeoJsonProperties, Geometry } from 'geojson';
-import countries110m from 'world-atlas/countries-110m.json';
-import countries50m from 'world-atlas/countries-50m.json';
 
 let cachedWorld110: FeatureCollection<Geometry, GeoJsonProperties> | null = null;
 let cachedWorld50: FeatureCollection<Geometry, GeoJsonProperties> | null = null;
 
-export function getWorldCountries110m(): FeatureCollection<Geometry, GeoJsonProperties> {
+export async function loadWorldCountries110m(): Promise<
+  FeatureCollection<Geometry, GeoJsonProperties>
+> {
   if (cachedWorld110) return cachedWorld110;
-  const topo = countries110m as unknown as Topology<{
+  const mod = await import('world-atlas/countries-110m.json', {
+    with: { type: 'json' },
+  });
+  const topo = (mod.default ?? mod) as unknown as Topology<{
     countries: GeometryCollection;
   }>;
   cachedWorld110 = feature(topo, topo.objects.countries) as FeatureCollection<
@@ -19,9 +22,14 @@ export function getWorldCountries110m(): FeatureCollection<Geometry, GeoJsonProp
   return cachedWorld110;
 }
 
-export function getWorldCountries50m(): FeatureCollection<Geometry, GeoJsonProperties> {
+export async function loadWorldCountries50m(): Promise<
+  FeatureCollection<Geometry, GeoJsonProperties>
+> {
   if (cachedWorld50) return cachedWorld50;
-  const topo = countries50m as unknown as Topology<{
+  const mod = await import('world-atlas/countries-50m.json', {
+    with: { type: 'json' },
+  });
+  const topo = (mod.default ?? mod) as unknown as Topology<{
     countries: GeometryCollection;
   }>;
   cachedWorld50 = feature(topo, topo.objects.countries) as FeatureCollection<
@@ -66,7 +74,7 @@ export function buildGraticuleGeoJson(step = 15): FeatureCollection {
 
 /**
  * Smoothly interpolates a list of [lat, lng] waypoints into a denser curve
- * using Catmull-Rom / quadratic blending for animated maritime and caravan paths.
+ * using Catmull-Rom blending for animated maritime and caravan paths.
  */
 export function interpolatePath(
   waypoints: [number, number][],

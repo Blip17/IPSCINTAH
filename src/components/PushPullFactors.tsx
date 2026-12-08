@@ -100,8 +100,8 @@ export const PushPullFactors: React.FC = () => {
                   <ArrowRight className="w-3 h-3 text-[#D6A84F]" />
                 </span>
                 <motion.div
-                  className="absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-[#D6A84F]/35 to-transparent"
-                  animate={{ x: ['-20%', '420%'] }}
+                  className="absolute inset-y-0 w-20 bg-gradient-to-r from-transparent via-[#D6A84F]/35 to-transparent"
+                  animate={{ left: ['-20%', '100%'] }}
                   transition={{
                     duration: Math.max(1.2, 3.2 - exportOpportunity / 50),
                     repeat: Infinity,
@@ -115,8 +115,8 @@ export const PushPullFactors: React.FC = () => {
                   ← Foreign Revenue & Profit
                 </span>
                 <motion.div
-                  className="absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-[#4D9A96]/35 to-transparent"
-                  animate={{ x: ['420%', '-20%'] }}
+                  className="absolute inset-y-0 w-20 bg-gradient-to-r from-transparent via-[#4D9A96]/35 to-transparent"
+                  animate={{ left: ['100%', '-20%'] }}
                   transition={{
                     duration: Math.max(1.2, 3.2 - exportOpportunity / 50),
                     repeat: Infinity,

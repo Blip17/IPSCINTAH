@@ -5,7 +5,8 @@ import {
   INDONESIA_SPICE_REGIONS,
   IndonesiaSpiceRegion,
 } from '../data/tradeData';
-import { getWorldCountries50m } from '../utils/geoData';
+import { buildGraticuleGeoJson, loadWorldCountries50m } from '../utils/geoData';
+import { MuseumImage } from './MuseumImage';
 
 export const IndonesiaSpiceMap: React.FC = () => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -21,6 +22,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
     const container = mapContainerRef.current;
     if (!container || mapRef.current) return;
 
+    let cancelled = false;
     const map = L.map(container, {
       center: [-2.2, 117.5],
       zoom: 4,
@@ -28,26 +30,44 @@ export const IndonesiaSpiceMap: React.FC = () => {
       maxZoom: 8,
       zoomControl: false,
       attributionControl: false,
+      scrollWheelZoom: false,
     });
     mapRef.current = map;
 
-    // 50m crisp Indonesian archipelago coastlines
-    L.geoJSON(getWorldCountries50m(), {
-      style: (feat) => {
-        const name = String(feat?.properties?.name ?? '');
-        const isIndonesia = name === 'Indonesia';
-        return {
-          fillColor: isIndonesia ? '#234B6E' : '#102438',
-          fillOpacity: isIndonesia ? 0.96 : 0.75,
-          color: isIndonesia ? '#D6A84F' : '#4D9A96',
-          weight: isIndonesia ? 1.1 : 0.5,
-          opacity: isIndonesia ? 0.65 : 0.25,
-        };
+    const baseGroup = L.layerGroup().addTo(map);
+    L.geoJSON(buildGraticuleGeoJson(10), {
+      style: {
+        color: '#4D9A96',
+        weight: 0.45,
+        opacity: 0.16,
+        dashArray: '3 5',
       },
       interactive: false,
-    }).addTo(map);
+    }).addTo(baseGroup);
 
-    // Subtle sea corridor connecting spice regions toward Malacca & Java
+    loadWorldCountries50m()
+      .then((world) => {
+        if (cancelled || !mapRef.current) return;
+        const landLayer = L.geoJSON(world, {
+          style: (feat) => {
+            const name = String(feat?.properties?.name ?? '');
+            const isIndonesia = name === 'Indonesia';
+            return {
+              fillColor: isIndonesia ? '#234B6E' : '#102438',
+              fillOpacity: isIndonesia ? 0.96 : 0.75,
+              color: isIndonesia ? '#D6A84F' : '#4D9A96',
+              weight: isIndonesia ? 1.1 : 0.5,
+              opacity: isIndonesia ? 0.65 : 0.25,
+            };
+          },
+          interactive: false,
+        }).addTo(baseGroup);
+        landLayer.bringToBack();
+      })
+      .catch(() => {
+        // Fallback graticule and spice corridor remain visible
+      });
+
     L.polyline(
       [
         [-4.52, 129.9],
@@ -69,7 +89,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
       const marker = L.marker(region.coords, {
         icon: L.divIcon({
           className: '',
-          html: `<button type="button" style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:#071426;border:2px solid #D6A84F;color:#F8F5EE;font-weight:700;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,0.45);cursor:pointer;">${region.number}</button>`,
+          html: `<button type="button" aria-label="${region.number}. ${region.name}" style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:#071426;border:2px solid #D6A84F;color:#F8F5EE;font-weight:700;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,0.45);cursor:pointer;">${region.number}</button>`,
           iconSize: [30, 30],
           iconAnchor: [15, 15],
         }),
@@ -89,7 +109,14 @@ export const IndonesiaSpiceMap: React.FC = () => {
       markersRef.current.set(region.id, marker);
     });
 
+    const resizeObserver = new ResizeObserver(() => {
+      if (!cancelled) map.invalidateSize();
+    });
+    resizeObserver.observe(container);
+
     return () => {
+      cancelled = true;
+      resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
       markersRef.current.clear();
@@ -104,7 +131,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
       marker.setIcon(
         L.divIcon({
           className: '',
-          html: `<button type="button" style="display:flex;align-items:center;justify-content:center;width:${
+          html: `<button type="button" aria-label="${region.number}. ${region.name}" style="display:flex;align-items:center;justify-content:center;width:${
             active ? 36 : 30
           }px;height:${
             active ? 36 : 30
@@ -127,7 +154,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
   return (
     <section
       id="indonesia-spices"
-      className="py-20 md:py-28 bg-[#F8F5EE] text-[#071426] border-t border-[#D6A84F]/25"
+      className="py-16 md:py-28 bg-[#F8F5EE] text-[#071426] border-t border-[#D6A84F]/25"
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -156,8 +183,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
           </div>
         </div>
 
-        {/* 4 Numbered Quick Selectors */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           {INDONESIA_SPICE_REGIONS.map((region) => {
             const active = region.id === selectedRegion.id;
             return (
@@ -192,17 +218,19 @@ export const IndonesiaSpiceMap: React.FC = () => {
           })}
         </div>
 
-        {/* Map + Botanical Plate Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 relative min-h-[400px] lg:min-h-[480px] rounded border border-[#071426]/20 overflow-hidden bg-[#071426]">
-            <div ref={mapContainerRef} className="w-full h-full min-h-[400px] lg:min-h-[480px]" />
+          <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[400px] lg:min-h-[480px] rounded border border-[#071426]/20 overflow-hidden bg-[#071426]">
+            <div
+              ref={mapContainerRef}
+              className="w-full h-full min-h-[320px] sm:min-h-[400px] lg:min-h-[480px]"
+            />
 
             <div className="absolute top-4 right-4 z-[400] flex flex-col gap-1.5">
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomIn()}
                 aria-label="Zoom in archipelago map"
-                className="w-9 h-9 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -210,7 +238,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
                 type="button"
                 onClick={() => mapRef.current?.zoomOut()}
                 aria-label="Zoom out archipelago map"
-                className="w-9 h-9 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -218,7 +246,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
                 type="button"
                 onClick={() => mapRef.current?.setView([-2.2, 117.5], 4, { animate: true })}
                 aria-label="Reset archipelago view"
-                className="w-9 h-9 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -240,10 +268,10 @@ export const IndonesiaSpiceMap: React.FC = () => {
               </p>
 
               <div className="mb-5 rounded overflow-hidden border border-[#071426]/20 bg-[#F8F5EE]">
-                <img
+                <MuseumImage
                   src={selectedRegion.image}
                   alt={`Botanical plate illustrating ${selectedRegion.spice} from ${selectedRegion.name}`}
-                  referrerPolicy="no-referrer"
+                  caption={`${selectedRegion.name} — ${selectedRegion.spice}`}
                   className="w-full h-48 object-cover"
                 />
               </div>
@@ -281,10 +309,9 @@ export const IndonesiaSpiceMap: React.FC = () => {
           </article>
         </div>
 
-        {/* Interactive Comparison View */}
         {showComparison && (
           <div className="mt-8 overflow-x-auto bg-[#F1E8D5] border border-[#071426]/20 rounded">
-            <table className="w-full text-left border-collapse text-sm">
+            <table className="w-full min-w-[640px] text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-[#071426]/20 bg-[#071426] text-[#F8F5EE]">
                   <th className="py-3.5 px-4 font-serif font-medium">Region</th>

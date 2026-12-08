@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       <div className="max-w-[1360px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line wordmark */}
         <a
-          href="#hero"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('hero');
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
           {NAV_LINKS.map((link) => (
             <a
               key={link.id}
-              href={`#${link.id}`}
+              href={`/${link.id}`}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick(link.id);

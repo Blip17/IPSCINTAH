@@ -268,7 +268,7 @@ export const InternationalTradeExplorer: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-[#F8F5EE] rounded border border-[#071426]/20 shrink-0">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F8F5EE] rounded border border-[#071426]/20 shrink-0">
               <button
                 type="button"
                 onClick={() => setSpecialized(false)}
@@ -296,7 +296,7 @@ export const InternationalTradeExplorer: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 h-64 bg-[#F8F5EE] p-4 rounded border border-[#071426]/10">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={220}>
                 <BarChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(7,20,38,0.1)" />
                   <XAxis dataKey="product" tick={{ fill: '#071426', fontSize: 12 }} />

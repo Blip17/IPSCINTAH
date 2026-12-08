@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Anchor, Compass, ShieldAlert, ShieldCheck, Wind } from 'lucide-react';
 import { MARITIME_FACTORS, MUSEUM_ASSETS } from '../data/tradeData';
+import { MuseumImage } from './MuseumImage';
 
 const CULTURAL_ECONOMIC_EFFECTS = [
   {
@@ -64,10 +65,10 @@ export const MaritimeKingdoms: React.FC = () => {
 
           <div className="lg:col-span-6">
             <figure className="rounded overflow-hidden border border-[#D6A84F]/30 bg-[#102A43]">
-              <img
+              <MuseumImage
                 src={MUSEUM_ASSETS.maritimeShip}
                 alt="Historical painting of an ancient Indonesian sailing ship crossing the Strait of Malacca"
-                referrerPolicy="no-referrer"
+                caption="Nusantara Merchant Vessel · Strait of Malacca"
                 className="w-full h-64 sm:h-72 object-cover"
               />
               <figcaption className="px-4 py-2.5 text-xs font-serif italic text-[#F1E8D5]/75 border-t border-[#D6A84F]/15">

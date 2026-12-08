@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Building2, Layers, Smartphone, Share2, ShoppingBag } from 'lucide-react';
 import { COMMERCE_TYPES, MUSEUM_ASSETS } from '../data/tradeData';
+import { MuseumImage } from './MuseumImage';
 
 export const DigitalCommerce: React.FC = () => {
   const [focusLayer, setFocusLayer] = useState<'ebusiness' | 'ecommerce'>('ebusiness');
@@ -55,10 +56,10 @@ export const DigitalCommerce: React.FC = () => {
 
           <div className="lg:col-span-6">
             <figure className="rounded overflow-hidden border border-[#D6A84F]/30 bg-[#102A43]">
-              <img
+              <MuseumImage
                 src={MUSEUM_ASSETS.digitalNetwork}
                 alt="Architectural illustration of global digital commerce logistics and mobile shopping"
-                referrerPolicy="no-referrer"
+                caption="Global Digital Commerce Network"
                 className="w-full h-64 sm:h-72 object-cover"
               />
               <figcaption className="px-4 py-2.5 text-xs font-serif italic text-[#F1E8D5]/75 border-t border-[#D6A84F]/15">
@@ -247,8 +248,8 @@ export const DigitalCommerce: React.FC = () => {
               <div className="w-full relative h-8 bg-[#102A43] rounded border border-[#4D9A96]/40 flex items-center justify-center overflow-hidden">
                 <motion.div
                   key={selectedTx.code}
-                  className="absolute inset-y-0 w-12 bg-gradient-to-r from-transparent via-[#D6A84F]/45 to-transparent"
-                  animate={{ x: ['-40%', '260%'] }}
+                  className="absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-[#D6A84F]/45 to-transparent"
+                  animate={{ left: ['-25%', '105%'] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
                 />
                 <span className="text-xs font-mono text-[#F8F5EE] flex items-center gap-1.5 z-10">
