@@ -10,108 +10,102 @@ type ChallengeTab =
   | 'commerce';
 
 const CHALLENGE_TABS: { id: ChallengeTab; label: string }[] = [
-  { id: 'spices', label: '1. Spice Regions' },
-  { id: 'route', label: '2. Spice Route Order' },
-  { id: 'silk', label: '3. Silk Road Routes' },
-  { id: 'policies', label: '4. Trade Policies' },
-  { id: 'depression', label: '5. 1929 Causal Chain' },
+  { id: 'spices', label: '1. Daerah Rempah' },
+  { id: 'route', label: '2. Urutan Jalur Rempah' },
+  { id: 'silk', label: '3. Rute Jalur Sutra' },
+  { id: 'policies', label: '4. Kebijakan Dagang' },
+  { id: 'depression', label: '5. Rantai Krisis 1929' },
   { id: 'commerce', label: '6. B2B / B2C / C2C / C2B' },
 ];
 
 export const LearningChallenges: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ChallengeTab>('spices');
 
-  // 1. Spice Regions matching
   const [spiceAnswers, setSpiceAnswers] = useState<Record<string, string>>({});
-  // 2. Reconstruct Spice Route order
   const [routePick, setRoutePick] = useState<string[]>([]);
-  // 3. Silk Road classification
   const [silkAnswers, setSilkAnswers] = useState<Record<string, 'land' | 'maritime'>>({});
-  // 4. Trade Policy matching
   const [policyAnswers, setPolicyAnswers] = useState<Record<string, string>>({});
-  // 5. Depression chain order
   const [depPick, setDepPick] = useState<string[]>([]);
-  // 6. Commerce classification
   const [commAnswers, setCommAnswers] = useState<Record<string, string>>({});
 
   const spiceItems = [
-    { spice: 'Black Pepper', correct: 'Lampung' },
-    { spice: 'White Pepper', correct: 'Bangka Belitung' },
-    { spice: 'Cloves', correct: 'Ternate & Tidore' },
-    { spice: 'Nutmeg', correct: 'Banda Islands' },
+    { spice: 'Lada Hitam', correct: 'Lampung' },
+    { spice: 'Lada Putih', correct: 'Bangka Belitung' },
+    { spice: 'Cengkeh', correct: 'Ternate & Tidore' },
+    { spice: 'Pala', correct: 'Kepulauan Banda' },
   ];
 
   const expectedRoute = [
     'Maluku',
-    'Java, Northern Coast',
-    'Strait of Malacca',
+    'Pesisir Utara Jawa',
+    'Selat Malaka',
     'India (Malabar/Gujarat)',
-    'Egypt (Alexandria)',
-    'Southern Europe (Venice)',
+    'Mesir (Aleksandria)',
+    'Eropa Selatan (Venesia)',
   ];
   const shuffledRoute = [
-    'Strait of Malacca',
-    'Southern Europe (Venice)',
+    'Selat Malaka',
+    'Eropa Selatan (Venesia)',
     'Maluku',
-    'Egypt (Alexandria)',
-    'Java, Northern Coast',
+    'Mesir (Aleksandria)',
+    'Pesisir Utara Jawa',
     'India (Malabar/Gujarat)',
   ];
 
   const silkLocations: { name: string; correct: 'land' | 'maritime' }[] = [
-    { name: 'Samarkand, Central Asia', correct: 'land' },
-    { name: 'Dunhuang, China', correct: 'land' },
-    { name: 'Calicut, India', correct: 'maritime' },
-    { name: 'Aden, Yemen', correct: 'maritime' },
+    { name: 'Samarkand, Asia Tengah', correct: 'land' },
+    { name: 'Dunhuang, Tiongkok', correct: 'land' },
+    { name: 'Kalikut, India', correct: 'maritime' },
+    { name: 'Aden, Yaman', correct: 'maritime' },
   ];
 
   const policyPrompts = [
     {
-      effect: 'Raises the price of imported goods via a border tax',
-      correct: 'Import Tariffs',
+      effect: 'Menaikkan harga barang impor melalui pajak di perbatasan',
+      correct: 'Tarif Impor',
     },
     {
-      effect: 'Limits the physical quantity of foreign units entering',
-      correct: 'Import Quotas',
+      effect: 'Membatasi jumlah fisik barang asing yang boleh masuk',
+      correct: 'Kuota Impor',
     },
     {
-      effect: 'Funds local machinery and training to boost efficiency',
-      correct: 'Subsidies',
+      effect: 'Membantu mesin dan pelatihan lokal agar produksi lebih efisien',
+      correct: 'Subsidi',
     },
     {
-      effect: 'Sells goods abroad cheaper than in the exporter’s home market',
+      effect: 'Menjual barang di luar negeri lebih murah daripada harga dalam negeri',
       correct: 'Dumping',
     },
   ];
 
   const expectedDepression = [
-    'Post-WWI European Factory Destruction',
-    'Protectionist Policies & High Tariffs',
-    'Retaliatory Trade Wars & Falling Exports',
-    'Factory Closures & Great Depression',
+    'Kehancuran Pabrik Eropa Pasca-PD I',
+    'Kebijakan Proteksionisme & Tarif Tinggi',
+    'Perang Dagang Balasan & Turunnya Ekspor',
+    'Penutupan Pabrik & Depresi Besar',
   ];
   const shuffledDepression = [
-    'Retaliatory Trade Wars & Falling Exports',
-    'Post-WWI European Factory Destruction',
-    'Factory Closures & Great Depression',
-    'Protectionist Policies & High Tariffs',
+    'Perang Dagang Balasan & Turunnya Ekspor',
+    'Kehancuran Pabrik Eropa Pasca-PD I',
+    'Penutupan Pabrik & Depresi Besar',
+    'Kebijakan Proteksionisme & Tarif Tinggi',
   ];
 
   const commerceScenarios = [
     {
-      scenario: 'A coffee roaster buys 5,000 paper cups online from a packaging factory.',
+      scenario: 'Sebuah usaha kopi membeli 5.000 gelas kertas secara daring dari pabrik kemasan.',
       correct: 'B2B',
     },
     {
-      scenario: 'A student buys an e-book directly from an online bookstore.',
+      scenario: 'Seorang siswa membeli buku elektronik langsung dari toko buku daring resmi.',
       correct: 'B2C',
     },
     {
-      scenario: 'One classmate sells a pre-owned bicycle to another on a marketplace app.',
+      scenario: 'Seorang teman sekelas menjual sepeda bekasnya kepada teman lain lewat aplikasi marketplace.',
       correct: 'C2C',
     },
     {
-      scenario: 'An independent student illustrator licenses artwork to a clothing company.',
+      scenario: 'Seorang ilustrator pelajar melisensikan karya desainnya kepada perusahaan pakaian.',
       correct: 'C2B',
     },
   ];
@@ -125,19 +119,19 @@ export const LearningChallenges: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
             <p className="text-xs tracking-widest uppercase text-[#D6A84F] font-medium mb-2">
-              12 · Optional Exploration Checkpoints
+              12 · Uji Pemahaman Opsional
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight">
-              Interactive Learning Challenges
+              Tantangan Pembelajaran Interaktif
             </h2>
           </div>
           <p className="text-sm text-[#F1E8D5]/75 max-w-lg">
-            Optional hands-on exercises to reinforce what you explored across the maps,
-            simulations, and historical timelines.
+            Latihan praktis opsional untuk menguatkan pemahaman setelah menjelajahi peta,
+            simulasi ekonomi, dan lini masa sejarah.
           </p>
         </div>
 
-        {/* Challenge Tabs */}
+        {/* Tab Tantangan */}
         <div className="flex flex-wrap gap-2 mb-6">
           {CHALLENGE_TABS.map((tab) => (
             <button
@@ -156,20 +150,20 @@ export const LearningChallenges: React.FC = () => {
         </div>
 
         <div className="bg-[#071426] border border-[#D6A84F]/30 rounded p-6 md:p-8">
-          {/* 1. Spice Regions */}
+          {/* 1. Daerah Rempah */}
           {activeTab === 'spices' && (
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-serif text-xl font-semibold flex items-center gap-2">
                   <HelpCircle className="w-4 h-4 text-[#D6A84F]" />
-                  <span>Identify the Indonesian Spice-Producing Region</span>
+                  <span>Cocokkan Rempah dengan Wilayah Penghasilnya di Indonesia</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setSpiceAnswers({})}
                   className="inline-flex items-center gap-1 text-xs text-[#D6A84F] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  <RotateCcw className="w-3.5 h-3.5" /> Ulangi
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -188,16 +182,16 @@ export const LearningChallenges: React.FC = () => {
                         {chosen &&
                           (isCorrect ? (
                             <span className="text-xs text-[#4D9A96] inline-flex items-center gap-1">
-                              <CheckCircle2 className="w-4 h-4" /> Correct
+                              <CheckCircle2 className="w-4 h-4" /> Tepat
                             </span>
                           ) : (
                             <span className="text-xs text-[#B65A4A] inline-flex items-center gap-1">
-                              <XCircle className="w-4 h-4" /> Try again
+                              <XCircle className="w-4 h-4" /> Coba lagi
                             </span>
                           ))}
                       </div>
                       <div className="grid grid-cols-2 gap-2">
-                        {['Lampung', 'Bangka Belitung', 'Ternate & Tidore', 'Banda Islands'].map(
+                        {['Lampung', 'Bangka Belitung', 'Ternate & Tidore', 'Kepulauan Banda'].map(
                           (opt) => (
                             <button
                               key={opt}
@@ -225,19 +219,19 @@ export const LearningChallenges: React.FC = () => {
             </div>
           )}
 
-          {/* 2. Reconstruct Spice Route */}
+          {/* 2. Urutan Jalur Rempah */}
           {activeTab === 'route' && (
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-serif text-xl font-semibold">
-                  Reconstruct the Westward Spice Route (Click stops in order from Maluku to Venice)
+                  Susun Urutan Jalur Rempah ke Barat (Klik berurutan dari Maluku hingga Venesia)
                 </h3>
                 <button
                   type="button"
                   onClick={() => setRoutePick([])}
                   className="inline-flex items-center gap-1 text-xs text-[#D6A84F] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  <RotateCcw className="w-3.5 h-3.5" /> Ulangi
                 </button>
               </div>
               <div className="flex flex-wrap gap-2 mb-5">
@@ -261,11 +255,11 @@ export const LearningChallenges: React.FC = () => {
                 })}
               </div>
               <div className="p-4 bg-[#102A43]/60 rounded border border-[#D6A84F]/20">
-                <div className="text-xs text-[#D6A84F] mb-2">Your Sequence:</div>
+                <div className="text-xs text-[#D6A84F] mb-2">Urutan Pilihanmu:</div>
                 <div className="flex flex-wrap gap-2 items-center min-h-8">
                   {routePick.length === 0 && (
                     <span className="text-xs text-[#F1E8D5]/55">
-                      Select stops above in chronological westward order...
+                      Pilih titik persinggahan di atas secara berurutan dari timur ke barat...
                     </span>
                   )}
                   {routePick.map((s, idx) => {
@@ -288,19 +282,19 @@ export const LearningChallenges: React.FC = () => {
             </div>
           )}
 
-          {/* 3. Silk Road Locations */}
+          {/* 3. Klasifikasi Jalur Sutra */}
           {activeTab === 'silk' && (
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-serif text-xl font-semibold">
-                  Classify Each Stop: Land Silk Road vs. Maritime Silk Road
+                  Kelompokkan Setiap Kota: Jalur Sutra Darat vs. Jalur Sutra Maritim
                 </h3>
                 <button
                   type="button"
                   onClick={() => setSilkAnswers({})}
                   className="inline-flex items-center gap-1 text-xs text-[#D6A84F] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  <RotateCcw className="w-3.5 h-3.5" /> Ulangi
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -313,22 +307,27 @@ export const LearningChallenges: React.FC = () => {
                     >
                       <span className="text-sm font-medium">{loc.name}</span>
                       <div className="flex gap-2 shrink-0">
-                        {(['land', 'maritime'] as const).map((opt) => (
+                        {(
+                          [
+                            { value: 'land', label: 'Darat' },
+                            { value: 'maritime', label: 'Maritim' },
+                          ] as const
+                        ).map((opt) => (
                           <button
-                            key={opt}
+                            key={opt.value}
                             type="button"
                             onClick={() =>
-                              setSilkAnswers((p) => ({ ...p, [loc.name]: opt }))
+                              setSilkAnswers((p) => ({ ...p, [loc.name]: opt.value }))
                             }
-                            className={`px-3 py-1.5 text-xs rounded border cursor-pointer capitalize ${
-                              ans === opt
-                                ? opt === loc.correct
+                            className={`px-3 py-1.5 text-xs rounded border cursor-pointer ${
+                              ans === opt.value
+                                ? opt.value === loc.correct
                                   ? 'bg-[#4D9A96] text-[#071426] border-[#4D9A96] font-semibold'
                                   : 'bg-[#B65A4A] text-[#F8F5EE] border-[#B65A4A]'
                                 : 'bg-[#071426] text-[#F1E8D5] border-[#D6A84F]/25'
                             }`}
                           >
-                            {opt}
+                            {opt.label}
                           </button>
                         ))}
                       </div>
@@ -339,19 +338,19 @@ export const LearningChallenges: React.FC = () => {
             </div>
           )}
 
-          {/* 4. Trade Policies */}
+          {/* 4. Kebijakan Perdagangan */}
           {activeTab === 'policies' && (
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-serif text-xl font-semibold">
-                  Match Each Trade Policy to Its Economic Effect
+                  Pasangkan Kebijakan Perdagangan dengan Dampak Ekonominya
                 </h3>
                 <button
                   type="button"
                   onClick={() => setPolicyAnswers({})}
                   className="inline-flex items-center gap-1 text-xs text-[#D6A84F] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  <RotateCcw className="w-3.5 h-3.5" /> Ulangi
                 </button>
               </div>
               <div className="space-y-3">
@@ -364,7 +363,7 @@ export const LearningChallenges: React.FC = () => {
                     >
                       <span className="text-sm text-[#F8F5EE]">{p.effect}</span>
                       <div className="flex flex-wrap gap-2">
-                        {['Import Tariffs', 'Import Quotas', 'Subsidies', 'Dumping'].map(
+                        {['Tarif Impor', 'Kuota Impor', 'Subsidi', 'Dumping'].map(
                           (opt) => (
                             <button
                               key={opt}
@@ -392,19 +391,19 @@ export const LearningChallenges: React.FC = () => {
             </div>
           )}
 
-          {/* 5. Great Depression Chain */}
+          {/* 5. Rantai Sebab-Akibat Depresi Besar */}
           {activeTab === 'depression' && (
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-serif text-xl font-semibold">
-                  Arrange the Great Depression Causal Chain in Order
+                  Susun Urutan Rantai Sebab-Akibat Depresi Besar 1929
                 </h3>
                 <button
                   type="button"
                   onClick={() => setDepPick([])}
                   className="inline-flex items-center gap-1 text-xs text-[#D6A84F] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  <RotateCcw className="w-3.5 h-3.5" /> Ulangi
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
@@ -440,9 +439,9 @@ export const LearningChallenges: React.FC = () => {
                       }`}
                     >
                       <span>
-                        <strong>Step {idx + 1}:</strong> {stage}
+                        <strong>Tahap {idx + 1}:</strong> {stage}
                       </span>
-                      <span>{ok ? 'Correct order' : 'Check sequence'}</span>
+                      <span>{ok ? 'Urutan tepat' : 'Periksa urutan'}</span>
                     </div>
                   );
                 })}
@@ -450,19 +449,19 @@ export const LearningChallenges: React.FC = () => {
             </div>
           )}
 
-          {/* 6. Classify B2B / B2C / C2C / C2B */}
+          {/* 6. Klasifikasi B2B / B2C / C2C / C2B */}
           {activeTab === 'commerce' && (
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-serif text-xl font-semibold">
-                  Classify Each Digital Transaction Model
+                  Tentukan Model Transaksi Digital yang Sesuai
                 </h3>
                 <button
                   type="button"
                   onClick={() => setCommAnswers({})}
                   className="inline-flex items-center gap-1 text-xs text-[#D6A84F] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  <RotateCcw className="w-3.5 h-3.5" /> Ulangi
                 </button>
               </div>
               <div className="space-y-3">

@@ -93,7 +93,7 @@ export const RepPrincipleIllustration: React.FC<{
         <path d="M190 105 C195 92,225 92,230 105" fill="none" stroke="#D6A84F" strokeWidth="2.5" />
         <path d="M148 84 H172" stroke="#F1E8D5" strokeWidth="2" strokeDasharray="4 4" />
         <rect x="132" y="132" width="56" height="22" rx="3" fill="#102A43" stroke="#D6A84F" strokeOpacity="0.6" />
-        <text x="160" y="147" textAnchor="middle" fill="#F8F5EE" fontSize="10" fontFamily="Plus Jakarta Sans">PRIVACY</text>
+        <text x="160" y="147" textAnchor="middle" fill="#F8F5EE" fontSize="10" fontFamily="Plus Jakarta Sans">PRIVASI</text>
       </svg>
     );
   }
@@ -117,7 +117,7 @@ export const RepPrincipleIllustration: React.FC<{
       <rect x="142" y="82" width="36" height="28" rx="3" fill="#071426" stroke="#4D9A96" strokeWidth="2" />
       <path d="M150 82 V72 A10 10 0 0 1 170 72 V82" fill="none" stroke="#4D9A96" strokeWidth="2.5" />
       <circle cx="160" cy="96" r="4" fill="#D6A84F" />
-      <text x="86" y="164" fill="#B65A4A" fontSize="9.5" fontFamily="IBM Plex Mono">NO OTP SHARING · NO PHISHING</text>
+      <text x="160" y="164" textAnchor="middle" fill="#B65A4A" fontSize="9.5" fontFamily="IBM Plex Mono">STOP BAGI OTP · WASPADA PHISHING</text>
     </svg>
   );
 };

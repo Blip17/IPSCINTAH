@@ -6,6 +6,7 @@ const REP_ITEMS: {
   id: 'respect' | 'educate' | 'protect';
   letter: string;
   title: string;
+  subtitle: string;
   summary: string;
   actionTip: string;
 }[] = [
@@ -13,25 +14,28 @@ const REP_ITEMS: {
     id: 'respect',
     letter: 'R',
     title: 'Respect',
-    summary: 'Respecting other people’s privacy, digital property, and rights online.',
+    subtitle: 'Menghormati',
+    summary: 'Menghormati privasi, karya digital, serta hak orang lain di ruang daring.',
     actionTip:
-      'Write honest, respectful product reviews; never share private customer addresses, photos, or personal data without permission.',
+      'Tulis ulasan produk secara jujur dan santun; jangan pernah menyebarkan alamat pribadi, foto, atau data pelanggan tanpa izin.',
   },
   {
     id: 'educate',
     letter: 'E',
     title: 'Educate',
-    summary: 'Improving your own digital literacy and helping peers spot online risks.',
+    subtitle: 'Mengedukasi',
+    summary: 'Meningkatkan literasi digital pribadi serta membantu sesama mengenali risiko transaksi daring.',
     actionTip:
-      'Learn how secure payment links, verified seller badges, and digital receipts work, and share safer habits with family.',
+      'Pelajari cara kerja tautan pembayaran resmi, lencana penjual terverifikasi, dan bukti transaksi digital, lalu bagikan kebiasaan aman ini ke keluarga.',
   },
   {
     id: 'protect',
     letter: 'P',
     title: 'Protect',
-    summary: 'Protecting personal information, passwords, and financial accounts against cybercrime.',
+    subtitle: 'Melindungi',
+    summary: 'Melindungi data pribadi, kata sandi, dan akun keuangan dari kejahatan siber.',
     actionTip:
-      'Keep One-Time Passwords (OTPs) strictly confidential, use strong unique passwords, and never click suspicious phishing links.',
+      'Jaga kerahasiaan kode OTP (One-Time Password), gunakan kata sandi kuat dan unik, serta jangan mengeklik tautan phishing mencurigakan.',
   },
 ];
 
@@ -46,42 +50,43 @@ export const DigitalCitizenship: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-12">
           <p className="text-xs tracking-widest uppercase text-[#B65A4A] font-semibold mb-3">
-            11 · Ethics & Security Online
+            11 · Etika & Keamanan Daring
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#071426] leading-tight mb-4">
-            Digital Citizenship & Safe Commerce
+            Kewarganegaraan Digital & Transaksi Aman
           </h2>
           <p className="text-base text-[#071426]/75 leading-relaxed">
-            Healthy digital trade depends on trust. Both business owners and consumers
-            share clear responsibilities—guided by the REP framework.
+            Perdagangan digital yang sehat bertumpu pada rasa saling percaya. Baik pemilik
+            usaha maupun konsumen memiliki tanggung jawab yang jelas—berpanduan pada
+            prinsip REP.
           </p>
         </div>
 
-        {/* Consumer vs Business Owner Roles */}
+        {/* Peran Pemilik Usaha vs Konsumen */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div className="bg-[#F1E8D5] border border-[#071426]/15 rounded p-6">
             <div className="flex items-center gap-2.5 text-[#102A43] mb-4">
               <Store className="w-5 h-5 text-[#B65A4A]" aria-hidden="true" />
               <h3 className="font-serif text-2xl font-semibold">
-                Responsibilities of Business Owners
+                Tanggung Jawab Pemilik Usaha
               </h3>
             </div>
             <ul className="space-y-3 text-sm text-[#071426]/85">
               <li>
-                <strong>Honest Product Information:</strong> Accurate photos, dimensions,
-                ingredients, and condition descriptions.
+                <strong>Informasi Produk Jujur:</strong> Menampilkan foto asli, ukuran,
+                komposisi bahan, dan kondisi barang secara akurat.
               </li>
               <li>
-                <strong>Transparent Prices:</strong> Clear listing of total costs, shipping
-                fees, and taxes with no hidden charges.
+                <strong>Harga Transparan:</strong> Mencantumkan total biaya, ongkos
+                kirim, dan pajak secara terbuka tanpa biaya tersembunyi.
               </li>
               <li>
-                <strong>Consumer Protection & Data Security:</strong> Safeguarding buyer
-                names, addresses, and payment records from leaks.
+                <strong>Perlindungan Konsumen & Keamanan Data:</strong> Menjaga nama,
+                alamat pengiriman, serta data pembayaran pembeli agar tidak bocor.
               </li>
               <li>
-                <strong>Responsible Customer Service:</strong> Fair refund, return, and
-                complaint resolution when issues arise.
+                <strong>Layanan Pelanggan Bertanggung Jawab:</strong> Memberikan pengembalian
+                dana, penukaran barang, dan penyelesaian keluhan secara adil.
               </li>
             </ul>
           </div>
@@ -90,37 +95,38 @@ export const DigitalCitizenship: React.FC = () => {
             <div className="flex items-center gap-2.5 text-[#D6A84F] mb-4">
               <UserCheck className="w-5 h-5" aria-hidden="true" />
               <h3 className="font-serif text-2xl font-semibold">
-                Responsibilities of Consumers
+                Tanggung Jawab Konsumen
               </h3>
             </div>
             <ul className="space-y-3 text-sm text-[#F1E8D5]/85">
               <li>
-                <strong>Honest Reviews:</strong> Sharing truthful feedback based on real
-                product experience rather than fake ratings.
+                <strong>Ulasan Jujur:</strong> Memberikan penilaian apa adanya sesuai
+                pengalaman nyata, bukan ulasan palsu.
               </li>
               <li>
-                <strong>OTP Confidentiality:</strong> Never sharing One-Time Password
-                verification codes with anyone—even callers claiming to be store staff.
+                <strong>Kerahasiaan Kode OTP:</strong> Tidak pernah membagikan kode
+                verifikasi sekali pakai (OTP) kepada siapa pun—termasuk penelepon yang
+                mengaku petugas toko.
               </li>
               <li>
-                <strong>Avoiding Phishing Links:</strong> Checking official URLs and
-                refusing suspicious prize links or fake invoice attachments.
+                <strong>Waspada Tautan Phishing:</strong> Memeriksa alamat situs resmi
+                dan menolak tautan hadiah mencurigakan maupun lampiran tagihan palsu.
               </li>
               <li>
-                <strong>Respecting Privacy & Terms:</strong> Completing legitimate orders
-                and respecting creators’ intellectual property.
+                <strong>Menghormati Privasi & Aturan:</strong> Menyelesaikan pesanan
+                secara sah dan menghargai hak kekayaan intelektual kreator.
               </li>
             </ul>
           </div>
         </div>
 
-        {/* REP Principle Interactive Three-Illustration Gallery */}
+        {/* Galeri Prinsip REP Interaktif */}
         <div className="bg-[#102A43] text-[#F8F5EE] rounded border border-[#D6A84F]/30 p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#D6A84F] font-semibold mb-1">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                <span>The REP Framework</span>
+                <span>Kerangka Prinsip REP</span>
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold">
                 Respect · Educate · Protect
@@ -129,7 +135,7 @@ export const DigitalCitizenship: React.FC = () => {
 
             <div className="inline-flex items-center gap-2 text-xs text-[#F1E8D5]/75">
               <Lock className="w-3.5 h-3.5 text-[#4D9A96]" aria-hidden="true" />
-              <span>Click each plate to inspect daily digital safety habits</span>
+              <span>Klik setiap panel untuk meninjau kebiasaan aman bertransaksi digital</span>
             </div>
           </div>
 
@@ -158,6 +164,9 @@ export const DigitalCitizenship: React.FC = () => {
                       <span className="font-serif text-2xl font-semibold text-[#F8F5EE]">
                         {item.title}
                       </span>
+                      <span className="text-xs text-[#D6A84F]/85">
+                        ({item.subtitle})
+                      </span>
                     </div>
                     <p className="text-sm text-[#F1E8D5]/85 leading-relaxed mb-3">
                       {item.summary}
@@ -165,7 +174,7 @@ export const DigitalCitizenship: React.FC = () => {
                   </div>
 
                   <div className="pt-3 border-t border-[#F1E8D5]/10 text-xs text-[#4D9A96] leading-relaxed">
-                    <strong>In Practice:</strong> {item.actionTip}
+                    <strong>Praktik Nyata:</strong> {item.actionTip}
                   </div>
                 </button>
               );

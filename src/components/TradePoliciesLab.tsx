@@ -14,42 +14,41 @@ import { TRADE_POLICIES } from '../data/tradeData';
 export const TradePoliciesLab: React.FC = () => {
   const [selectedPolicyId, setSelectedPolicyId] = useState(TRADE_POLICIES[0].id);
 
-  // Interactive simulation controls for individual policies
+  // Pengendali simulasi interaktif tiap kebijakan
   const [tariffRate, setTariffRate] = useState(25); // %
-  const [quotaCap, setQuotaCap] = useState(40); // % of demand allowed
-  const [subsidyLevel, setSubsidyLevel] = useState(60); // % productivity investment
-  const [dumpingDiscount, setDumpingDiscount] = useState(35); // % below home price
-  const [fxShift, setFxShift] = useState(-15); // % currency change (- weaker, + stronger)
-  const [bureaucracyDays, setBureaucracyDays] = useState(14); // customs days
+  const [quotaCap, setQuotaCap] = useState(40); // % kuota diizinkan
+  const [subsidyLevel, setSubsidyLevel] = useState(60); // % dukungan produktivitas
+  const [dumpingDiscount, setDumpingDiscount] = useState(35); // % selisih harga ekspor
+  const [fxShift, setFxShift] = useState(-15); // % perubahan kurs (- melemah, + menguat)
+  const [bureaucracyDays, setBureaucracyDays] = useState(14); // hari izin kepabeanan
 
-  // Detailed Comparison Slider: Short-Term (0) <-> Long-Term (100)
+  // Penggeser Perbandingan Jangka Pendek (0) <-> Jangka Panjang (100)
   const [timeHorizon, setTimeHorizon] = useState(70);
 
   const selectedPolicy =
     TRADE_POLICIES.find((p) => p.id === selectedPolicyId) ?? TRADE_POLICIES[0];
 
-  // Computed conceptual comparison metrics between Import Quotas and Productivity Subsidies
   const t = timeHorizon / 100;
   const comparisonData = [
     {
-      metric: 'Domestic Competitiveness',
-      'Import Quotas': Math.round(72 - t * 38),
-      'Productivity Subsidies': Math.round(45 + t * 47),
+      metric: 'Daya Saing Domestik',
+      'Kuota Impor': Math.round(72 - t * 38),
+      'Subsidi Produktivitas': Math.round(45 + t * 47),
     },
     {
-      metric: 'Consumer Affordability',
-      'Import Quotas': Math.round(40 - t * 15),
-      'Productivity Subsidies': Math.round(62 + t * 24),
+      metric: 'Harga Terjangkau',
+      'Kuota Impor': Math.round(40 - t * 15),
+      'Subsidi Produktivitas': Math.round(62 + t * 24),
     },
     {
-      metric: 'Product Quality & Efficiency',
-      'Import Quotas': Math.round(52 - t * 22),
-      'Productivity Subsidies': Math.round(55 + t * 38),
+      metric: 'Kualitas & Efisiensi',
+      'Kuota Impor': Math.round(52 - t * 22),
+      'Subsidi Produktivitas': Math.round(55 + t * 38),
     },
     {
-      metric: 'Budget Efficiency',
-      'Import Quotas': 78,
-      'Productivity Subsidies': Math.round(42 + t * 20),
+      metric: 'Efisiensi Anggaran',
+      'Kuota Impor': 78,
+      'Subsidi Produktivitas': Math.round(42 + t * 20),
     },
   ];
 
@@ -65,10 +64,10 @@ export const TradePoliciesLab: React.FC = () => {
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <label htmlFor="tariff-slider" className="font-medium text-[#071426]">
-                  Import Tariff Rate
+                  Besaran Tarif Bea Masuk Impor
                 </label>
                 <span className="font-mono tabular-nums font-semibold text-[#B65A4A]">
-                  +{tariffRate}% tax
+                  +{tariffRate}% pajak
                 </span>
               </div>
               <input
@@ -84,9 +83,9 @@ export const TradePoliciesLab: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-4 pt-2">
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/15">
-                <div className="text-xs text-[#071426]/65 mb-1">Imported Good Price</div>
+                <div className="text-xs text-[#071426]/65 mb-1">Harga Barang Impor</div>
                 <div className="font-mono text-2xl font-bold text-[#B65A4A] tabular-nums">
-                  {importAfterTax} <span className="text-xs font-normal">(base 100 + {tariffRate})</span>
+                  {importAfterTax} <span className="text-xs font-normal">(dasar 100 + {tariffRate})</span>
                 </div>
                 <div className="mt-2 h-3 bg-[#071426]/10 rounded overflow-hidden">
                   <div
@@ -97,7 +96,7 @@ export const TradePoliciesLab: React.FC = () => {
               </div>
 
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/15">
-                <div className="text-xs text-[#071426]/65 mb-1">Domestic Good Price</div>
+                <div className="text-xs text-[#071426]/65 mb-1">Harga Produk Domestik</div>
                 <div className="font-mono text-2xl font-bold text-[#4D9A96] tabular-nums">
                   {domesticPrice}
                 </div>
@@ -111,10 +110,10 @@ export const TradePoliciesLab: React.FC = () => {
             </div>
 
             <p className="text-xs font-medium text-[#102A43]">
-              Market Outcome:{' '}
+              Dampak Pasar:{' '}
               {canCompete
-                ? 'With this tariff, domestic goods are priced competitively against imports, though consumers pay more.'
-                : 'Tariff is too low to close the price gap—imported goods remain cheaper for shoppers.'}
+                ? 'Dengan tarif ini, harga barang domestik mampu bersaing melawan produk impor, meskipun konsumen harus membayar lebih mahal.'
+                : 'Tarif masih terlalu rendah untuk menutup selisih harga—barang impor tetap lebih murah bagi pembeli.'}
             </p>
           </div>
         );
@@ -127,10 +126,10 @@ export const TradePoliciesLab: React.FC = () => {
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <label htmlFor="quota-slider" className="font-medium text-[#071426]">
-                  Allowed Import Volume Cap
+                  Batas Volume Impor yang Diizinkan
                 </label>
                 <span className="font-mono tabular-nums font-semibold text-[#071426]">
-                  {quotaCap}% of shipments permitted
+                  {quotaCap}% kiriman diizinkan
                 </span>
               </div>
               <input
@@ -146,7 +145,7 @@ export const TradePoliciesLab: React.FC = () => {
 
             <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/15">
               <div className="text-xs text-[#071426]/70 mb-2">
-                Border Quota Gate (10 Foreign Shipments Arriving)
+                Gerbang Kuota Perbatasan (10 Kapal Muatan Asing Tiba)
               </div>
               <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
                 {Array.from({ length: 10 }).map((_, idx) => {
@@ -160,14 +159,14 @@ export const TradePoliciesLab: React.FC = () => {
                           : 'bg-[#B65A4A]/20 text-[#B65A4A] border-[#B65A4A]/40'
                       }`}
                     >
-                      {allowed ? 'IN' : 'CAP'}
+                      {allowed ? 'MASUK' : 'BATAS'}
                     </div>
                   );
                 })}
               </div>
               <p className="text-xs text-[#071426]/80 mt-3">
-                {blocked}% of incoming foreign supply is blocked at the border, shielding
-                domestic sellers while tightening market supply.
+                {blocked}% pasokan asing ditahan di perbatasan, melindungi penjual lokal
+                namun membuat pasokan pasar menjadi lebih ketat.
               </p>
             </div>
           </div>
@@ -181,10 +180,10 @@ export const TradePoliciesLab: React.FC = () => {
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <label htmlFor="subsidy-slider" className="font-medium text-[#071426]">
-                  Machinery, Training & Funding Support
+                  Dukungan Mesin, Pelatihan & Pendanaan
                 </label>
                 <span className="font-mono tabular-nums font-semibold text-[#4D9A96]">
-                  {subsidyLevel}% support
+                  {subsidyLevel}% dukungan
                 </span>
               </div>
               <input
@@ -200,21 +199,21 @@ export const TradePoliciesLab: React.FC = () => {
 
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="p-3 bg-[#F8F5EE] rounded border border-[#071426]/10">
-                <div className="text-[11px] text-[#071426]/65">Output Efficiency</div>
+                <div className="text-[11px] text-[#071426]/65">Efisiensi Output</div>
                 <div className="font-mono text-xl font-bold text-[#4D9A96] tabular-nums">
                   +{efficiencyGain}%
                 </div>
               </div>
               <div className="p-3 bg-[#F8F5EE] rounded border border-[#071426]/10">
-                <div className="text-[11px] text-[#071426]/65">Unit Cost Drop</div>
+                <div className="text-[11px] text-[#071426]/65">Turun Biaya/Unit</div>
                 <div className="font-mono text-xl font-bold text-[#071426] tabular-nums">
                   -{Math.round(subsidyLevel * 0.32)}%
                 </div>
               </div>
               <div className="p-3 bg-[#F8F5EE] rounded border border-[#071426]/10">
-                <div className="text-[11px] text-[#071426]/65">Public Budget Cost</div>
+                <div className="text-[11px] text-[#071426]/65">Beban Anggaran</div>
                 <div className="font-mono text-xl font-bold text-[#B65A4A] tabular-nums">
-                  {subsidyLevel > 65 ? 'High' : 'Moderate'}
+                  {subsidyLevel > 65 ? 'Tinggi' : 'Sedang'}
                 </div>
               </div>
             </div>
@@ -230,7 +229,7 @@ export const TradePoliciesLab: React.FC = () => {
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <label htmlFor="dumping-slider" className="font-medium text-[#071426]">
-                  Foreign Price Discount Below Home Market
+                  Potongan Harga Ekspor di Bawah Harga Pasar Asal
                 </label>
                 <span className="font-mono tabular-nums font-semibold text-[#B65A4A]">
                   -{dumpingDiscount}%
@@ -249,14 +248,14 @@ export const TradePoliciesLab: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/15">
-                <div className="text-xs text-[#071426]/65">Exporter’s Domestic Price</div>
+                <div className="text-xs text-[#071426]/65">Harga di Pasar Asal Eksportir</div>
                 <div className="font-mono text-2xl font-bold text-[#071426] tabular-nums">
                   {homePrice}
                 </div>
               </div>
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#B65A4A]/40">
                 <div className="text-xs text-[#B65A4A] font-semibold">
-                  Price Sold Abroad (Dumping)
+                  Harga Jual di Luar Negeri (Dumping)
                 </div>
                 <div className="font-mono text-2xl font-bold text-[#B65A4A] tabular-nums">
                   {foreignPrice}
@@ -273,10 +272,14 @@ export const TradePoliciesLab: React.FC = () => {
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <label htmlFor="fx-slider" className="font-medium text-[#071426]">
-                  Local Currency Value Shift
+                  Pergeseran Nilai Mata Uang Lokal
                 </label>
                 <span className="font-mono tabular-nums font-semibold text-[#071426]">
-                  {fxShift > 0 ? `+${fxShift}% Stronger` : `${fxShift}% Weaker`}
+                  {fxShift > 0
+                    ? `+${fxShift}% Menguat`
+                    : fxShift < 0
+                    ? `${fxShift}% Melemah`
+                    : 'Stabil'}
                 </span>
               </div>
               <input
@@ -293,26 +296,26 @@ export const TradePoliciesLab: React.FC = () => {
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/15">
                 <div className="text-xs uppercase font-semibold text-[#4D9A96] mb-1">
-                  Exporters
+                  Eksportir
                 </div>
                 <p className="text-[#071426]/85">
                   {fxShift < 0
-                    ? 'Gain advantage: local goods become cheaper for foreign buyers.'
+                    ? 'Diuntungkan: barang lokal terasa lebih murah bagi pembeli di luar negeri.'
                     : fxShift > 0
-                    ? 'Face pressure: local goods become costlier abroad.'
-                    : 'Balanced exchange conditions.'}
+                    ? 'Tertekan: harga barang ekspor menjadi relatif lebih mahal di luar negeri.'
+                    : 'Kondisi kurs berada pada titik seimbang.'}
                 </p>
               </div>
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/15">
                 <div className="text-xs uppercase font-semibold text-[#B65A4A] mb-1">
-                  Importers
+                  Importir
                 </div>
                 <p className="text-[#071426]/85">
                   {fxShift < 0
-                    ? 'Face higher costs when buying foreign machinery or inputs.'
+                    ? 'Menanggung biaya lebih mahal saat membeli mesin atau bahan baku asing.'
                     : fxShift > 0
-                    ? 'Benefit from cheaper foreign components and imports.'
-                    : 'Balanced import purchasing power.'}
+                    ? 'Diuntungkan karena harga komponen dan barang impor menjadi lebih murah.'
+                    : 'Daya beli impor berada pada tingkat seimbang.'}
                 </p>
               </div>
             </div>
@@ -328,10 +331,10 @@ export const TradePoliciesLab: React.FC = () => {
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <label htmlFor="bur-slider" className="font-medium text-[#071426]">
-                  Port Permit & Customs Clearance Delay
+                  Lama Proses Izin & Pemeriksaan Bea Cukai Pelabuhan
                 </label>
                 <span className="font-mono tabular-nums font-semibold text-[#B65A4A]">
-                  {bureaucracyDays} days
+                  {bureaucracyDays} hari
                 </span>
               </div>
               <input
@@ -347,9 +350,9 @@ export const TradePoliciesLab: React.FC = () => {
 
             <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/15">
               <div className="flex justify-between text-xs font-medium mb-2">
-                <span>Cargo Storage & Compliance Overhead</span>
+                <span>Biaya Simpan Kargo & Kepatuhan Administrasi</span>
                 <span className="font-mono tabular-nums text-[#B65A4A]">
-                  +{extraCost}% transaction friction
+                  +{extraCost}% hambatan transaksi
                 </span>
               </div>
               <div className="h-3 bg-[#071426]/10 rounded overflow-hidden">
@@ -359,8 +362,8 @@ export const TradePoliciesLab: React.FC = () => {
                 />
               </div>
               <p className="text-xs text-[#071426]/75 mt-2">
-                Slow, overlapping permits delay perishable shipments and raise costs for
-                both local exporters and importers.
+                Perizinan yang lambat dan tumpang-tindih menunda pengiriman barang mudah
+                rusak serta menaikkan biaya bagi eksportir maupun importir.
               </p>
             </div>
           </div>
@@ -377,19 +380,19 @@ export const TradePoliciesLab: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-12">
           <p className="text-xs tracking-widest uppercase text-[#B65A4A] font-semibold mb-3">
-            07 · Government & Market Mechanics
+            07 · Mekanisme Pemerintah & Pasar
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#071426] leading-tight mb-4">
-            Trade Policies Interactive Lab
+            Laboratorium Interaktif Kebijakan Perdagangan
           </h2>
           <p className="text-base text-[#071426]/75 leading-relaxed">
-            Test six real-world policy forces that shape prices, supply, and
-            competitiveness, then compare short-term import quotas against long-term
-            productivity subsidies.
+            Uji enam kebijakan dan hambatan nyata yang memengaruhi harga, pasokan, dan
+            daya saing, lalu bandingkan kuota impor jangka pendek dengan subsidi
+            produktivitas jangka panjang.
           </p>
         </div>
 
-        {/* 6 Policy Selector Tabs */}
+        {/* 6 Tab Kebijakan */}
         <div className="flex flex-wrap gap-2 mb-6">
           {TRADE_POLICIES.map((policy) => {
             const active = policy.id === selectedPolicyId;
@@ -410,7 +413,7 @@ export const TradePoliciesLab: React.FC = () => {
           })}
         </div>
 
-        {/* Active Policy Lab */}
+        {/* Laboratorium Kebijakan Aktif */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-14">
           <div className="lg:col-span-5 bg-[#071426] text-[#F8F5EE] rounded p-6 flex flex-col justify-between">
             <div>
@@ -427,19 +430,19 @@ export const TradePoliciesLab: React.FC = () => {
               <div className="space-y-3 text-sm pt-4 border-t border-[#F1E8D5]/15">
                 <div>
                   <span className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold block">
-                    How It Works
+                    Cara Kerja
                   </span>
                   <p className="text-[#F1E8D5]/80 mt-0.5">{selectedPolicy.mechanism}</p>
                 </div>
                 <div>
                   <span className="text-xs uppercase tracking-wider text-[#4D9A96] font-semibold block">
-                    Who Benefits
+                    Pihak yang Diuntungkan
                   </span>
                   <p className="text-[#F1E8D5]/80 mt-0.5">{selectedPolicy.whoBenefits}</p>
                 </div>
                 <div>
                   <span className="text-xs uppercase tracking-wider text-[#B65A4A] font-semibold block">
-                    Trade-Off / Cost
+                    Konsekuensi / Biaya
                   </span>
                   <p className="text-[#F1E8D5]/80 mt-0.5">{selectedPolicy.whoPaysCost}</p>
                 </div>
@@ -450,36 +453,36 @@ export const TradePoliciesLab: React.FC = () => {
           <div className="lg:col-span-7 bg-[#F1E8D5] border border-[#071426]/15 rounded p-6 flex flex-col justify-center">
             <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#102A43] font-semibold mb-4">
               <SlidersHorizontal className="w-4 h-4 text-[#B65A4A]" aria-hidden="true" />
-              <span>Interactive Simulation</span>
+              <span>Simulasi Interaktif</span>
             </div>
             {renderPolicySimulation()}
           </div>
         </div>
 
-        {/* Detailed Visual Comparison: IMPORT QUOTAS VS PRODUCTIVITY SUBSIDIES */}
+        {/* Perbandingan Mendalam: KUOTA IMPOR VS SUBSIDI PRODUKTIVITAS */}
         <div className="bg-[#071426] text-[#F8F5EE] rounded border border-[#D6A84F]/35 p-6 md:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6 pb-5 border-b border-[#F1E8D5]/15">
             <div>
               <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#D6A84F] font-semibold mb-2">
                 <Shield className="w-4 h-4" aria-hidden="true" />
-                <span>Policy Deep-Dive Comparison</span>
+                <span>Perbandingan Kebijakan Mendalam</span>
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold">
-                Import Quotas vs. Productivity Subsidies
+                Kuota Impor vs. Subsidi Produktivitas
               </h3>
             </div>
 
             <div className="w-full lg:w-80 bg-[#102A43] p-4 rounded border border-[#D6A84F]/25">
               <div className="flex justify-between text-xs mb-1.5">
                 <label htmlFor="horizon-slider" className="text-[#F1E8D5]">
-                  Time Horizon
+                  Rentang Waktu
                 </label>
                 <span className="font-mono text-[#D6A84F] font-semibold">
                   {timeHorizon < 35
-                    ? 'Short-Term'
+                    ? 'Jangka Pendek'
                     : timeHorizon > 65
-                    ? 'Long-Term'
-                    : 'Medium-Term'}
+                    ? 'Jangka Panjang'
+                    : 'Jangka Menengah'}
                 </span>
               </div>
               <input
@@ -492,8 +495,8 @@ export const TradePoliciesLab: React.FC = () => {
                 className="w-full accent-[#D6A84F] cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-[#F1E8D5]/60 mt-1">
-                <span>Short-Term Relief</span>
-                <span>Long-Term Competitiveness</span>
+                <span>Perlindungan Cepat</span>
+                <span>Daya Saing Jangka Panjang</span>
               </div>
             </div>
           </div>
@@ -522,8 +525,8 @@ export const TradePoliciesLab: React.FC = () => {
                       fontSize: '12px',
                     }}
                   />
-                  <Bar dataKey="Import Quotas" fill="#B65A4A" radius={[0, 3, 3, 0]} />
-                  <Bar dataKey="Productivity Subsidies" fill="#4D9A96" radius={[0, 3, 3, 0]} />
+                  <Bar dataKey="Kuota Impor" fill="#B65A4A" radius={[0, 3, 3, 0]} />
+                  <Bar dataKey="Subsidi Produktivitas" fill="#4D9A96" radius={[0, 3, 3, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -531,31 +534,31 @@ export const TradePoliciesLab: React.FC = () => {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div className="p-4 bg-[#102A43] rounded border border-[#B65A4A]/40 space-y-2">
                 <div className="font-serif text-lg font-semibold text-[#F8F5EE]">
-                  Import Quotas
+                  Kuota Impor
                 </div>
                 <p className="text-xs text-[#F1E8D5]/80">
-                  <strong>Short-Term Protection:</strong> Immediately blocks foreign competition.
+                  <strong>Perlindungan Jangka Pendek:</strong> Segera membendung persaingan barang asing.
                 </p>
                 <p className="text-xs text-[#F1E8D5]/80">
-                  <strong>Consumer Prices:</strong> Supply limits often push retail prices higher.
+                  <strong>Harga Konsumen:</strong> Pembatasan pasokan sering mendorong harga eceran naik.
                 </p>
                 <p className="text-xs text-[#F1E8D5]/80">
-                  <strong>Budget & Efficiency:</strong> Low direct treasury spending, but sheltered firms may innovate more slowly over time.
+                  <strong>Anggaran & Efisiensi:</strong> Pengeluaran kas negara rendah, tetapi perusahaan terlindungi berisiko lambat berinovasi.
                 </p>
               </div>
 
               <div className="p-4 bg-[#102A43] rounded border border-[#4D9A96]/40 space-y-2">
                 <div className="font-serif text-lg font-semibold text-[#F8F5EE]">
-                  Productivity Subsidies
+                  Subsidi Produktivitas
                 </div>
                 <p className="text-xs text-[#F1E8D5]/80">
-                  <strong>Long-Term Competitiveness:</strong> Funding for machinery and worker training raises genuine efficiency.
+                  <strong>Daya Saing Jangka Panjang:</strong> Bantuan mesin dan pelatihan tenaga kerja meningkatkan efisiensi nyata.
                 </p>
                 <p className="text-xs text-[#F1E8D5]/80">
-                  <strong>Consumer Prices:</strong> Higher output keeps prices steady or more affordable.
+                  <strong>Harga Konsumen:</strong> Produksi yang lebih melimpah menjaga harga tetap stabil atau terjangkau.
                 </p>
                 <p className="text-xs text-[#F1E8D5]/80">
-                  <strong>Government Budget:</strong> Requires upfront public funding, paid back through stronger quality and exports.
+                  <strong>Anggaran Pemerintah:</strong> Membutuhkan dana APBN di awal yang terbayar lewat kualitas produk dan ekspor yang lebih kuat.
                 </p>
               </div>
             </div>

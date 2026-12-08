@@ -19,70 +19,70 @@ interface KnowledgeNode {
 const KNOWLEDGE_NODES: KnowledgeNode[] = [
   {
     id: 'geography',
-    title: 'Geography creates trade opportunities',
-    subtitle: 'Volcanic spice soils, monsoon winds, and strategic straits like Malacca anchor exchange.',
+    title: 'Geografi buka peluang niaga',
+    subtitle: 'Tanah rempah vulkanik, angin muson, serta selat strategis seperti Malaka menjadi fondasi perdagangan.',
     sectionId: 'spice-route',
-    sectionLabel: 'Spice Route & Indonesia Maps',
+    sectionLabel: 'Jalur Rempah & Peta Indonesia',
     x: 170,
     y: 95,
     connections: ['prosperity', 'cultural'],
   },
   {
     id: 'prosperity',
-    title: 'Trade creates economic prosperity',
-    subtitle: 'Ports, comparative advantage, exports, and naval protection turn resources into wealth.',
+    title: 'Niaga wujudkan kemakmuran',
+    subtitle: 'Pelabuhan, keunggulan komparatif, ekspor, dan perlindungan laut mengubah sumber daya menjadi kesejahteraan.',
     sectionId: 'international-trade',
-    sectionLabel: 'International Trade & Maritime Kingdoms',
+    sectionLabel: 'Perdagangan & Kerajaan Maritim',
     x: 450,
     y: 75,
     connections: ['geography', 'cultural', 'industrial', 'policies'],
   },
   {
     id: 'cultural',
-    title: 'Trade encourages cultural exchange',
-    subtitle: 'Merchants carried ideas, religions, crafts, and languages along the Spice and Silk Roads.',
+    title: 'Niaga dorong tukar budaya',
+    subtitle: 'Pedagang membawa gagasan, agama, kerajinan, dan bahasa di sepanjang Jalur Rempah dan Jalur Sutra.',
     sectionId: 'silk-road',
-    sectionLabel: 'Silk Road & Maritime Kingdoms',
+    sectionLabel: 'Jalur Sutra & Kerajaan Maritim',
     x: 730,
     y: 95,
     connections: ['geography', 'prosperity'],
   },
   {
     id: 'industrial',
-    title: 'Industrialization increases production',
-    subtitle: 'Steam engines and mechanized factories created mass surpluses requiring global markets.',
+    title: 'Industrialisasi lipatkan hasil',
+    subtitle: 'Mesin uap dan pabrik mekanis menghasilkan surplus massal yang menuntut pasar global.',
     sectionId: 'industrial-revolution',
-    sectionLabel: 'Industrial Revolution',
+    sectionLabel: 'Revolusi Industri',
     x: 210,
     y: 235,
     connections: ['prosperity', 'policies', 'crises'],
   },
   {
     id: 'policies',
-    title: 'International policies influence trade',
-    subtitle: 'Tariffs, quotas, subsidies, exchange rates, and bureaucracy shape global competitiveness.',
+    title: 'Kebijakan atur perdagangan',
+    subtitle: 'Tarif, kuota, subsidi, nilai tukar, dan birokrasi membentuk daya saing suatu negara.',
     sectionId: 'trade-policies',
-    sectionLabel: 'Trade Policies Lab',
+    sectionLabel: 'Lab Kebijakan Perdagangan',
     x: 450,
     y: 215,
     connections: ['prosperity', 'industrial', 'crises', 'digital'],
   },
   {
     id: 'crises',
-    title: 'Economic crises affect societies',
-    subtitle: 'Protectionist trade wars and the 1929 Great Depression triggered unemployment and conflict.',
+    title: 'Krisis ekonomi guncang dunia',
+    subtitle: 'Perang dagang proteksionis dan Depresi Besar 1929 memicu pengangguran dan ketegangan konflik.',
     sectionId: 'great-depression',
-    sectionLabel: 'Great Depression of 1929',
+    sectionLabel: 'Depresi Besar 1929',
     x: 690,
     y: 235,
     connections: ['industrial', 'policies'],
   },
   {
     id: 'digital',
-    title: 'Digital technology transforms modern commerce',
-    subtitle: 'E-business, mobile & social commerce, and REP digital citizenship define 21st-century trade.',
+    title: 'Teknologi ubah niaga modern',
+    subtitle: 'E-business, mobile & social commerce, serta prinsip REP mendefinisikan perdagangan abad ke-21.',
     sectionId: 'digital-commerce',
-    sectionLabel: 'Digital Commerce & Citizenship',
+    sectionLabel: 'Perdagangan & Etika Digital',
     x: 450,
     y: 345,
     connections: ['policies', 'prosperity'],
@@ -102,23 +102,23 @@ export const GlobalKnowledgeMap: React.FC<GlobalKnowledgeMapProps> = ({
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-12">
           <p className="text-xs tracking-widest uppercase text-[#D6A84F] font-medium mb-3">
-            13 · Curriculum Synthesis
+            13 · Sintesis Materi Kurikulum
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight mb-4">
-            Global Knowledge Map
+            Peta Pengetahuan Global
           </h2>
           <p className="text-base text-[#F1E8D5]/80 leading-relaxed">
-            Every historical era and economic principle in this museum connects into one
-            living system. Select any concept node to see its links and jump directly
-            to its exhibition.
+            Setiap era sejarah dan prinsip ekonomi dalam museum ini saling terhubung
+            membentuk satu sistem yang hidup. Pilih simpul konsep untuk melihat
+            kaitannya lalu melompat langsung ke ruang pamerannya.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Interactive Constellation Graph */}
+          {/* Grafik Konstelasi Interaktif */}
           <div className="lg:col-span-8 bg-[#102A43]/55 border border-[#D6A84F]/30 rounded p-4 overflow-x-auto">
             <svg viewBox="0 0 900 415" className="w-full min-w-[560px] h-auto">
-              {/* Edges */}
+              {/* Garis Koneksi */}
               {KNOWLEDGE_NODES.map((node) =>
                 node.connections.map((targetId) => {
                   const target = KNOWLEDGE_NODES.find((n) => n.id === targetId);
@@ -141,7 +141,7 @@ export const GlobalKnowledgeMap: React.FC<GlobalKnowledgeMapProps> = ({
                 })
               )}
 
-              {/* Clickable Concept Nodes */}
+              {/* Simpul Konsep yang Dapat Diklik */}
               {KNOWLEDGE_NODES.map((node) => {
                 const active = node.id === selectedNode.id;
                 const linked = selectedNode.connections.includes(node.id);
@@ -170,7 +170,7 @@ export const GlobalKnowledgeMap: React.FC<GlobalKnowledgeMapProps> = ({
                       y={node.y + 4}
                       textAnchor="middle"
                       fill={active ? '#071426' : '#F8F5EE'}
-                      fontSize="11.5"
+                      fontSize="12"
                       fontWeight={active ? '700' : '600'}
                       fontFamily="Plus Jakarta Sans, sans-serif"
                     >
@@ -184,12 +184,12 @@ export const GlobalKnowledgeMap: React.FC<GlobalKnowledgeMapProps> = ({
             </svg>
           </div>
 
-          {/* Selected Node Detail + Direct Navigation */}
+          {/* Detail Simpul Terpilih + Navigasi Langsung */}
           <div className="lg:col-span-4 bg-[#102A43]/75 border border-[#D6A84F]/30 rounded p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#D6A84F] font-semibold mb-3">
                 <Compass className="w-4 h-4" aria-hidden="true" />
-                <span>Selected Synthesis Node</span>
+                <span>Simpul Sintesis Terpilih</span>
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#F8F5EE] mb-4">
@@ -202,7 +202,7 @@ export const GlobalKnowledgeMap: React.FC<GlobalKnowledgeMapProps> = ({
 
               <div className="pt-4 border-t border-[#F1E8D5]/15 mb-6">
                 <div className="text-xs uppercase tracking-wider text-[#4D9A96] font-semibold mb-2">
-                  Connected Concepts
+                  Konsep Terkait
                 </div>
                 <div className="space-y-1.5">
                   {selectedNode.connections.map((connId) => {
@@ -228,13 +228,13 @@ export const GlobalKnowledgeMap: React.FC<GlobalKnowledgeMapProps> = ({
               onClick={() => onNavigate(selectedNode.sectionId)}
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#071426] bg-[#D6A84F] hover:bg-[#E2BA6A] rounded transition-colors cursor-pointer"
             >
-              <span>Open {selectedNode.sectionLabel}</span>
+              <span>Buka {selectedNode.sectionLabel}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Complete 7-Node Quick Index */}
+        {/* Indeks Cepat 7 Simpul */}
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {KNOWLEDGE_NODES.map((node) => (
             <button

@@ -25,55 +25,55 @@ const EXCHANGE_SCENARIOS: Record<
   }
 > = {
   'export-goods': {
-    label: 'Export (Goods)',
-    title: 'Nusantaria Exports Coffee & Spices → Valoria',
-    flowLabel: 'Physical Goods (Coffee Beans & Spices)',
-    returnLabel: 'Foreign Currency Earnings (Export Revenue)',
+    label: 'Ekspor (Barang)',
+    title: 'Nusantaria Mengekspor Kopi & Rempah → Valoria',
+    flowLabel: 'Barang Fisik (Biji Kopi & Rempah)',
+    returnLabel: 'Devisa / Pendapatan Ekspor',
     explanation:
-      'An export occurs when domestic producers sell goods across national borders to buyers in another country.',
+      'Ekspor terjadi ketika produsen dalam negeri menjual barang melintasi batas negara kepada pembeli di negara lain.',
     benefit:
-      'Generates foreign exchange income, expands production scale, and supports jobs in farming and shipping.',
+      'Menghasilkan devisa negara, memperluas skala produksi, serta menciptakan lapangan kerja di sektor pertanian dan pelayaran.',
   },
   'import-goods': {
-    label: 'Import (Goods)',
-    title: 'Nusantaria Imports Precision Machinery ← Valoria',
-    flowLabel: 'Industrial Machinery & Medical Equipment',
-    returnLabel: 'Import Payment to Foreign Suppliers',
+    label: 'Impor (Barang)',
+    title: 'Nusantaria Mengimpor Mesin Presisi ← Valoria',
+    flowLabel: 'Mesin Industri & Peralatan Medis',
+    returnLabel: 'Pembayaran Impor kepada Pemasok Asing',
     explanation:
-      'An import occurs when domestic buyers purchase goods produced abroad that are unavailable or costlier locally.',
+      'Impor terjadi ketika pembeli dalam negeri membeli barang buatan luar negeri yang belum tersedia atau lebih mahal jika diproduksi sendiri.',
     benefit:
-      'Gives local factories access to advanced tools and gives consumers wider product choices.',
+      'Memberi pabrik lokal akses pada teknologi peralatan modern serta memberi konsumen lebih banyak pilihan produk.',
   },
   services: {
-    label: 'Services',
-    title: 'Cross-Border Services (Tourism, Shipping & Software)',
-    flowLabel: 'Digital Design, Ocean Freight & Tourism',
-    returnLabel: 'Service Fees & Licensing Payments',
+    label: 'Jasa',
+    title: 'Perdagangan Jasa Lintas Negara (Pariwisata, Pelayaran & Perangkat Lunak)',
+    flowLabel: 'Desain Digital, Angkutan Laut & Pariwisata',
+    returnLabel: 'Biaya Jasa & Lisensi Layanan',
     explanation:
-      'International trade is not only physical crates—countries also export and import intangible services such as logistics, engineering, tourism, and software.',
+      'Perdagangan internasional bukan hanya peti barang—negara juga mengekspor dan mengimpor jasa tak berwujud seperti logistik, rekayasa, pariwisata, dan perangkat lunak.',
     benefit:
-      'Creates skilled service employment without needing heavy raw-material extraction.',
+      'Menciptakan lapangan kerja terampil di sektor jasa tanpa bergantung pada pengerukan sumber daya mentah yang berat.',
   },
   capital: {
-    label: 'Capital',
-    title: 'Cross-Border Capital & Investment Flows',
-    flowLabel: 'Factory Investment, Equipment Funding & Credit',
-    returnLabel: 'Returns, Dividends & Shared Growth',
+    label: 'Modal',
+    title: 'Arus Modal & Investasi Lintas Negara',
+    flowLabel: 'Investasi Pabrik, Pendanaan Alat & Kredit',
+    returnLabel: 'Imbal Hasil, Dividen & Pertumbuhan Bersama',
     explanation:
-      'Capital flows move financial resources across borders to build ports, factories, renewable energy plants, or startups.',
+      'Arus modal memindahkan sumber daya keuangan melintasi batas negara untuk membangun pelabuhan, pabrik, pembangkit energi bersih, atau usaha rintisan.',
     benefit:
-      'Helps growing economies finance infrastructure and technology faster than domestic savings alone allow.',
+      'Membantu perekonomian berkembang membiayai infrastruktur dan alih teknologi lebih cepat daripada mengandalkan tabungan domestik saja.',
   },
 };
 
 const COMP_ADV_DATA = {
   before: [
-    { product: 'Coffee (Tons)', Nusantaria: 40, Valoria: 20 },
-    { product: 'Machinery (Units)', Nusantaria: 10, Valoria: 40 },
+    { product: 'Kopi (Ton)', Nusantaria: 40, Valoria: 20 },
+    { product: 'Mesin (Unit)', Nusantaria: 10, Valoria: 40 },
   ],
   after: [
-    { product: 'Coffee (Tons)', Nusantaria: 80, Valoria: 0 },
-    { product: 'Machinery (Units)', Nusantaria: 0, Valoria: 80 },
+    { product: 'Kopi (Ton)', Nusantaria: 80, Valoria: 0 },
+    { product: 'Mesin (Unit)', Nusantaria: 0, Valoria: 80 },
   ],
 };
 
@@ -92,40 +92,40 @@ export const InternationalTradeExplorer: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-12">
           <p className="text-xs tracking-widest uppercase text-[#B65A4A] font-semibold mb-3">
-            05 · Foundations of Global Exchange
+            05 · Dasar-Dasar Pertukaran Global
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#071426] leading-tight mb-4">
-            International Trade Explorer
+            Penjelajah Perdagangan Internasional
           </h2>
           <p className="text-base text-[#071426]/75 leading-relaxed">
-            Explore how exports, imports, goods, services, capital, and comparative
-            advantage allow two trading partners to produce more together than each could
-            produce alone.
+            Pelajari bagaimana ekspor, impor, barang, jasa, modal, serta keunggulan
+            komparatif memungkinkan dua negara mitra menghasilkan total output lebih
+            banyak dibandingkan jika masing-masing bekerja sendiri.
           </p>
         </div>
 
-        {/* Core Concept Strip */}
+        {/* Kartu Konsep Inti */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
           {[
             {
               icon: Package,
-              title: 'Goods',
-              desc: 'Tangible items shipped across borders—spices, coffee, textiles, and machinery.',
+              title: 'Barang',
+              desc: 'Produk berwujud fisik yang dikirim melintasi batas negara—rempah, kopi, tekstil, hingga mesin.',
             },
             {
               icon: Briefcase,
-              title: 'Services',
-              desc: 'Intangible economic activities—maritime shipping, tourism, banking, and software.',
+              title: 'Jasa',
+              desc: 'Kegiatan ekonomi tak berwujud—pelayaran maritim, pariwisata, perbankan, dan perangkat lunak.',
             },
             {
               icon: Coins,
-              title: 'Capital',
-              desc: 'Cross-border financial investments building factories, ports, and technology.',
+              title: 'Modal',
+              desc: 'Investasi keuangan lintas negara untuk membangun pabrik, pelabuhan, serta teknologi baru.',
             },
             {
               icon: Scale,
-              title: 'Comparative Advantage',
-              desc: 'Producing what has the lowest opportunity cost relative to trading partners.',
+              title: 'Keunggulan Komparatif',
+              desc: 'Memproduksi barang dengan biaya peluang paling rendah dibandingkan negara mitra dagang.',
             },
           ].map((item) => (
             <div
@@ -141,15 +141,15 @@ export const InternationalTradeExplorer: React.FC = () => {
           ))}
         </div>
 
-        {/* Interactive Two-Country Trade Flow Visualizer */}
+        {/* Simulator Arus Perdagangan Dua Negara */}
         <div className="bg-[#071426] text-[#F8F5EE] rounded border border-[#D6A84F]/30 p-6 md:p-8 mb-12">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#D6A84F]/20">
             <div>
               <h3 className="font-serif text-2xl font-semibold text-[#F8F5EE]">
-                Two-Country Trade Flow Simulator
+                Simulator Arus Perdagangan Dua Negara
               </h3>
               <p className="text-xs text-[#F1E8D5]/70 mt-1">
-                Select a flow type to observe how goods, services, capital, and payments move between two fictional nations.
+                Pilih jenis transaksi untuk mengamati pergerakan barang, jasa, modal, serta pembayaran di antara dua negara ilustrasi.
               </p>
             </div>
 
@@ -171,22 +171,20 @@ export const InternationalTradeExplorer: React.FC = () => {
             </div>
           </div>
 
-          {/* Animated Bilateral Exchange Stage */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-3 p-5 bg-[#102A43] border border-[#4D9A96]/40 rounded text-center">
               <div className="text-xs font-mono uppercase tracking-wider text-[#4D9A96] mb-1">
-                Country A
+                Negara A
               </div>
               <div className="font-serif text-2xl font-semibold text-[#F8F5EE]">
                 Nusantaria
               </div>
               <p className="text-xs text-[#F1E8D5]/75 mt-2">
-                Tropical climate · Rich in coffee, spices & tourism services
+                Iklim tropis · Kaya kopi, rempah & layanan pariwisata
               </p>
             </div>
 
             <div className="lg:col-span-6 space-y-4">
-              {/* Top Flow Arrow */}
               <div className="p-3.5 bg-[#102A43]/60 border border-[#D6A84F]/30 rounded">
                 <div className="flex items-center justify-between text-xs text-[#D6A84F] font-medium mb-2">
                   <span>{active.flowLabel}</span>
@@ -206,7 +204,6 @@ export const InternationalTradeExplorer: React.FC = () => {
                 </div>
               </div>
 
-              {/* Bottom Return Payment Arrow */}
               <div className="p-3.5 bg-[#102A43]/60 border border-[#4D9A96]/30 rounded">
                 <div className="flex items-center justify-between text-xs text-[#4D9A96] font-medium mb-2">
                   <span>{active.returnLabel}</span>
@@ -229,13 +226,13 @@ export const InternationalTradeExplorer: React.FC = () => {
 
             <div className="lg:col-span-3 p-5 bg-[#102A43] border border-[#D6A84F]/40 rounded text-center">
               <div className="text-xs font-mono uppercase tracking-wider text-[#D6A84F] mb-1">
-                Country B
+                Negara B
               </div>
               <div className="font-serif text-2xl font-semibold text-[#F8F5EE]">
                 Valoria
               </div>
               <p className="text-xs text-[#F1E8D5]/75 mt-2">
-                Industrial base · Skilled in precision machinery & engineering
+                Basis industri · Unggul dalam mesin presisi & rekayasa teknik
               </p>
             </div>
           </div>
@@ -249,22 +246,22 @@ export const InternationalTradeExplorer: React.FC = () => {
             </div>
             <div>
               <div className="text-xs uppercase tracking-wider text-[#4D9A96] font-semibold mb-1">
-                Economic Benefit
+                Manfaat Ekonomi
               </div>
               <p className="text-[#F1E8D5]/85 leading-relaxed">{active.benefit}</p>
             </div>
           </div>
         </div>
 
-        {/* Comparative Advantage & Opportunity Cost Visualizer */}
+        {/* Visualisasi Keunggulan Komparatif & Biaya Peluang */}
         <div className="bg-[#F1E8D5] border border-[#071426]/15 rounded p-6 md:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="font-serif text-2xl font-semibold text-[#071426]">
-                Comparative Advantage & Opportunity Cost (Illustrative Example)
+                Keunggulan Komparatif & Biaya Peluang (Contoh Ilustratif)
               </h3>
               <p className="text-sm text-[#071426]/75 mt-1">
-                When each country specializes in the good with the lowest opportunity cost, combined global output rises.
+                Saat masing-masing negara berfokus pada produk berbiaya peluang terendah lalu bertukar, total hasil produksi gabungan meningkat.
               </p>
             </div>
 
@@ -278,7 +275,7 @@ export const InternationalTradeExplorer: React.FC = () => {
                     : 'text-[#071426]/70 hover:text-[#071426]'
                 }`}
               >
-                No Specialization (60 + 50)
+                Tanpa Spesialisasi (60 + 50)
               </button>
               <button
                 type="button"
@@ -289,7 +286,7 @@ export const InternationalTradeExplorer: React.FC = () => {
                     : 'text-[#071426]/70 hover:text-[#071426]'
                 }`}
               >
-                With Specialization (80 + 80)
+                Dengan Spesialisasi (80 + 80)
               </button>
             </div>
           </div>
@@ -318,18 +315,18 @@ export const InternationalTradeExplorer: React.FC = () => {
             <div className="lg:col-span-5 space-y-4 text-sm">
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/10">
                 <div className="font-semibold text-[#071426] mb-1">
-                  Why Nusantaria Specializes in Coffee
+                  Mengapa Nusantaria Berfokus pada Kopi
                 </div>
                 <p className="text-[#071426]/80 leading-relaxed">
-                  Producing 1 unit of machinery in Nusantaria means giving up 4 tons of coffee (high opportunity cost). Focusing on coffee produces <strong>80 tons</strong> instead of 40.
+                  Membuat 1 unit mesin di Nusantaria berarti merelakan 4 ton kopi (biaya peluang tinggi). Memusatkan tenaga pada kopi menghasilkan <strong>80 ton</strong> alih-alih 40 ton.
                 </p>
               </div>
               <div className="p-4 bg-[#F8F5EE] rounded border border-[#071426]/10">
                 <div className="font-semibold text-[#071426] mb-1">
-                  Why Valoria Specializes in Machinery
+                  Mengapa Valoria Berfokus pada Mesin
                 </div>
                 <p className="text-[#071426]/80 leading-relaxed">
-                  Valoria gives up only 0.5 tons of coffee per machine. Specializing in machinery yields <strong>80 units</strong>, and both countries trade to enjoy more of both goods.
+                  Valoria hanya merelakan 0,5 ton kopi per mesin. Spesialisasi pada mesin menghasilkan <strong>80 unit</strong>, lalu kedua negara berdagang agar sama-sama menikmati lebih banyak kopi dan mesin.
                 </p>
               </div>
             </div>

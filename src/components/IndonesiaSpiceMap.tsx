@@ -160,10 +160,10 @@ export const IndonesiaSpiceMap: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs tracking-widest uppercase text-[#B65A4A] font-semibold mb-3">
-              02 · Nusantara Spice Origins
+              02 · Sentra Rempah Nusantara
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#071426] leading-tight">
-              Spice Production Map of Indonesia
+              Peta Persebaran Penghasil Rempah Indonesia
             </h2>
           </div>
 
@@ -178,7 +178,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
               }`}
             >
               <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{showComparison ? 'Hide Comparison View' : 'Compare All Four Regions'}</span>
+              <span>{showComparison ? 'Tutup Tabel Perbandingan' : 'Bandingkan Keempat Wilayah'}</span>
             </button>
           </div>
         </div>
@@ -229,7 +229,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomIn()}
-                aria-label="Zoom in archipelago map"
+                aria-label="Perbesar peta kepulauan"
                 className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
@@ -237,7 +237,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomOut()}
-                aria-label="Zoom out archipelago map"
+                aria-label="Perkecil peta kepulauan"
                 className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
@@ -245,7 +245,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
               <button
                 type="button"
                 onClick={() => mapRef.current?.setView([-2.2, 117.5], 4, { animate: true })}
-                aria-label="Reset archipelago view"
+                aria-label="Atur ulang tampilan peta Nusantara"
                 className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -256,7 +256,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
           <article className="lg:col-span-5 bg-[#F1E8D5] border border-[#071426]/15 rounded p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-xs text-[#B65A4A] font-semibold mb-2">
-                <span>REGION 0{selectedRegion.number}</span>
+                <span>WILAYAH 0{selectedRegion.number}</span>
                 <span>{selectedRegion.islandRegion}</span>
               </div>
 
@@ -270,7 +270,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
               <div className="mb-5 rounded overflow-hidden border border-[#071426]/20 bg-[#F8F5EE]">
                 <MuseumImage
                   src={selectedRegion.image}
-                  alt={`Botanical plate illustrating ${selectedRegion.spice} from ${selectedRegion.name}`}
+                  alt={`Ilustrasi botani ${selectedRegion.spice} dari ${selectedRegion.name}`}
                   caption={`${selectedRegion.name} — ${selectedRegion.spice}`}
                   className="w-full h-48 object-cover"
                 />
@@ -280,7 +280,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
                 <div>
                   <dt className="text-xs uppercase tracking-wider text-[#102A43] font-semibold flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-[#B65A4A]" aria-hidden="true" />
-                    <span>Geographical Location</span>
+                    <span>Letak Geografis</span>
                   </dt>
                   <dd className="text-[#071426]/85 mt-0.5 leading-relaxed">
                     {selectedRegion.locationSummary}
@@ -289,7 +289,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
 
                 <div>
                   <dt className="text-xs uppercase tracking-wider text-[#102A43] font-semibold">
-                    Historical Significance
+                    Makna Sejarah
                   </dt>
                   <dd className="text-[#071426]/85 mt-0.5 leading-relaxed">
                     {selectedRegion.historicalSignificance}
@@ -298,7 +298,7 @@ export const IndonesiaSpiceMap: React.FC = () => {
 
                 <div>
                   <dt className="text-xs uppercase tracking-wider text-[#102A43] font-semibold">
-                    Why It Became a Major Producer
+                    Mengapa Menjadi Penghasil Utama
                   </dt>
                   <dd className="text-[#071426]/85 mt-0.5 leading-relaxed">
                     {selectedRegion.whyProducer}
@@ -314,10 +314,10 @@ export const IndonesiaSpiceMap: React.FC = () => {
             <table className="w-full min-w-[640px] text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-[#071426]/20 bg-[#071426] text-[#F8F5EE]">
-                  <th className="py-3.5 px-4 font-serif font-medium">Region</th>
-                  <th className="py-3.5 px-4 font-serif font-medium">Primary Spice</th>
-                  <th className="py-3.5 px-4 font-serif font-medium">Climate & Soil Advantage</th>
-                  <th className="py-3.5 px-4 font-serif font-medium">Global Trade Role</th>
+                  <th className="py-3.5 px-4 font-serif font-medium">Wilayah</th>
+                  <th className="py-3.5 px-4 font-serif font-medium">Rempah Utama</th>
+                  <th className="py-3.5 px-4 font-serif font-medium">Keunggulan Iklim & Tanah</th>
+                  <th className="py-3.5 px-4 font-serif font-medium">Peran Perdagangan Dunia</th>
                 </tr>
               </thead>
               <tbody>

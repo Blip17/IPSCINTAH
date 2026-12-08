@@ -88,20 +88,20 @@ function HeroFallback({ onNavigate }: { onNavigate: (id: string) => void }) {
       <div className="relative z-10 max-w-[1360px] mx-auto w-full px-5 md:px-8 py-16 md:py-24">
         <div className="max-w-2xl">
           <div className="flex flex-wrap items-center gap-3 text-xs tracking-widest uppercase text-[#D6A84F] font-medium mb-6">
-            <span>Grade 9 Social Studies (IPS)</span>
+            <span>Ilmu Pengetahuan Sosial (IPS) Kelas 9</span>
             <span aria-hidden="true">·</span>
-            <span>Interactive Digital Museum & Atlas</span>
+            <span>Museum Digital & Atlas Interaktif</span>
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-[4.25rem] font-semibold leading-[1.05] tracking-tight text-[#F8F5EE] mb-6">
-            THE WORLD OF TRADE
+            DUNIA PERDAGANGAN
           </h1>
           <p className="font-serif italic text-xl sm:text-2xl text-[#F1E8D5] mb-5">
-            From the Spice Islands to the Global Economy.
+            Dari Kepulauan Rempah Menuju Ekonomi Global.
           </p>
           <p className="text-base sm:text-lg text-[#F1E8D5]/80 leading-relaxed max-w-xl mb-10">
-            Trace how aromatic cloves from Maluku, silk caravans across Central Asia,
-            industrial steam power, and modern digital commerce connected continents,
-            shaped empires, and transformed everyday life.
+            Telusuri bagaimana cengkeh harum dari Maluku, kafilah sutra di Asia Tengah,
+            tenaga uap industri, dan perdagangan digital modern menghubungkan berbagai
+            benua, membentuk peradaban, serta mengubah kehidupan sehari-hari.
           </p>
           <div className="flex flex-wrap items-center gap-3.5">
             <button
@@ -110,7 +110,7 @@ function HeroFallback({ onNavigate }: { onNavigate: (id: string) => void }) {
               className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-semibold text-[#071426] bg-[#D6A84F] rounded"
             >
               <Ship className="w-4 h-4" aria-hidden="true" />
-              <span>Explore the Spice Route</span>
+              <span>Jelajahi Jalur Rempah</span>
             </button>
             <button
               type="button"
@@ -118,7 +118,7 @@ function HeroFallback({ onNavigate }: { onNavigate: (id: string) => void }) {
               className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-[#F8F5EE] bg-[#102A43] border border-[#D6A84F]/40 rounded"
             >
               <Compass className="w-4 h-4 text-[#D6A84F]" aria-hidden="true" />
-              <span>Discover the Silk Road</span>
+              <span>Telusuri Jalur Sutra</span>
             </button>
             <button
               type="button"
@@ -126,7 +126,7 @@ function HeroFallback({ onNavigate }: { onNavigate: (id: string) => void }) {
               className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-[#F1E8D5] bg-[#071426] border border-[#4D9A96]/60 rounded"
             >
               <Globe2 className="w-4 h-4 text-[#4D9A96]" aria-hidden="true" />
-              <span>Understand Global Trade</span>
+              <span>Pahami Perdagangan Global</span>
             </button>
           </div>
         </div>
@@ -139,7 +139,7 @@ function SectionFallback() {
   return (
     <div className="py-24 bg-[#071426] border-t border-[#D6A84F]/15 flex items-center justify-center">
       <div className="text-xs tracking-widest uppercase text-[#D6A84F]">
-        Loading Exhibition…
+        Memuat Pameran…
       </div>
     </div>
   );
@@ -165,7 +165,6 @@ export default function App() {
     };
 
     if (!scrollNow()) {
-      // Wait briefly if the target section is still lazy-loading
       let attempts = 0;
       const retry = window.setInterval(() => {
         attempts += 1;
@@ -220,7 +219,7 @@ export default function App() {
       <footer className="bg-[#071426] border-t border-[#D6A84F]/20 py-10 text-xs text-[#F1E8D5]/65">
         <div className="max-w-[1360px] mx-auto px-5 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="font-serif text-sm text-[#F8F5EE]">
-            The World of Trade · Grade 9 Indonesian Social Studies (IPS)
+            Dunia Perdagangan · Ilmu Pengetahuan Sosial (IPS) Kelas 9
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <button
@@ -228,28 +227,28 @@ export default function App() {
               onClick={() => scrollToSection('hero', true)}
               className="hover:text-[#D6A84F] cursor-pointer"
             >
-              Back to Top
+              Kembali ke Atas
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('spice-route', true)}
               className="hover:text-[#D6A84F] cursor-pointer"
             >
-              Spice Route
+              Jalur Rempah
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('silk-road', true)}
               className="hover:text-[#D6A84F] cursor-pointer"
             >
-              Silk Road
+              Jalur Sutra
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('knowledge-map', true)}
               className="hover:text-[#D6A84F] cursor-pointer"
             >
-              Knowledge Map
+              Peta Pengetahuan
             </button>
           </div>
         </div>

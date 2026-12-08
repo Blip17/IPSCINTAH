@@ -22,7 +22,7 @@ export const GreatDepressionTimeline: React.FC = () => {
   const chartData = GREAT_DEPRESSION_CHAIN.map((s) => ({
     name: s.year,
     step: s.step,
-    'Relative Trade Activity': s.severity,
+    'Aktivitas Dagang Relatif': s.severity,
     title: s.title,
   }));
 
@@ -34,19 +34,19 @@ export const GreatDepressionTimeline: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-12">
           <p className="text-xs tracking-widest uppercase text-[#B65A4A] font-semibold mb-3">
-            09 · Trade Breakdown & Global Crisis
+            09 · Runtuhnya Perdagangan & Krisis Global
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#071426] leading-tight mb-4">
-            The Great Depression of 1929: Causal Chain
+            Depresi Besar 1929: Rantai Sebab-Akibat
           </h2>
           <p className="text-base text-[#071426]/75 leading-relaxed">
-            Trace how post–World War I destruction, war debts, protectionist tariff
-            walls, and retaliatory trade wars spiraled into global unemployment and
-            political instability preceding World War II.
+            Telusuri bagaimana kehancuran pasca–Perang Dunia I, utang perang, tembok
+            tarif proteksionis, dan perang dagang saling balas bergulir menjadi
+            pengangguran massal dan ketidakstabilan politik menjelang Perang Dunia II.
           </p>
         </div>
 
-        {/* Interactive Causal Chain Rail */}
+        {/* Rel Rantai Sebab-Akibat Interaktif */}
         <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2 mb-8">
           {GREAT_DEPRESSION_CHAIN.map((stage) => {
             const active = stage.step === selectedStep;
@@ -83,12 +83,12 @@ export const GreatDepressionTimeline: React.FC = () => {
           })}
         </div>
 
-        {/* Detail Card + Illustrative Spiral Chart */}
+        {/* Kartu Detail + Grafik Spiral Ilustratif */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-6 bg-[#071426] text-[#F8F5EE] rounded p-6 md:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-xs text-[#D6A84F] font-mono mb-3">
-                <span>EVENT {String(currentStage.step).padStart(2, '0')} OF 10</span>
+                <span>PERISTIWA {String(currentStage.step).padStart(2, '0')} DARI 10</span>
                 <span>{currentStage.year}</span>
               </div>
 
@@ -105,8 +105,8 @@ export const GreatDepressionTimeline: React.FC = () => {
                   <ArrowRight className="w-3.5 h-3.5 text-[#B65A4A]" aria-hidden="true" />
                   <span>
                     {nextStage
-                      ? `How This Led to Step ${nextStage.step}: ${nextStage.title}`
-                      : 'Historical Lesson'}
+                      ? `Dampaknya menuju Tahap ${nextStage.step}: ${nextStage.title}`
+                      : 'Pelajaran Sejarah'}
                   </span>
                 </div>
                 <p className="text-sm text-[#F8F5EE] leading-relaxed">
@@ -123,7 +123,7 @@ export const GreatDepressionTimeline: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded border border-[#D6A84F]/35 text-[#F8F5EE] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed hover:border-[#D6A84F]"
               >
                 <ChevronLeft className="w-4 h-4" />
-                <span>Previous Event</span>
+                <span>Peristiwa Sebelumnya</span>
               </button>
 
               <button
@@ -134,7 +134,7 @@ export const GreatDepressionTimeline: React.FC = () => {
                 }
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[#D6A84F] text-[#071426] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed hover:bg-[#E2BA6A]"
               >
-                <span>Next Causal Link</span>
+                <span>Kaitan Berikutnya</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -143,12 +143,12 @@ export const GreatDepressionTimeline: React.FC = () => {
           <div className="lg:col-span-6 bg-[#F1E8D5] border border-[#071426]/15 rounded p-6 flex flex-col justify-between">
             <div>
               <h3 className="font-serif text-xl font-semibold text-[#071426] mb-1">
-                Conceptual Trade Contraction Spiral (Illustrative Trajectory)
+                Kurva Konseptual Kontraksi Perdagangan (Lintasan Ilustratif)
               </h3>
               <p className="text-xs text-[#071426]/70 mb-4">
-                Visualizes the directional downward pressure on international trade as
-                protectionist tariffs and retaliatory trade wars escalated (illustrative
-                pattern, not raw statistical volume).
+                Menggambarkan arah tekanan penurunan perdagangan internasional saat
+                tarif proteksionis dan perang dagang meningkat (pola ilustratif konseptual,
+                bukan angka statistik mentah).
               </p>
             </div>
 
@@ -168,7 +168,7 @@ export const GreatDepressionTimeline: React.FC = () => {
                   />
                   <Area
                     type="monotone"
-                    dataKey="Relative Trade Activity"
+                    dataKey="Aktivitas Dagang Relatif"
                     stroke="#B65A4A"
                     fill="#B65A4A"
                     fillOpacity={0.25}

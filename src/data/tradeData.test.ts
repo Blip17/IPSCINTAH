@@ -31,7 +31,7 @@ describe('Curriculum Data Integrity', () => {
       [1, 2, 3, 4, 5, 6, 7, 8]
     );
     assert.equal(SPICE_ROUTE_STOPS[0].name, 'Maluku');
-    assert.ok(SPICE_ROUTE_STOPS[7].name.includes('Venice'));
+    assert.ok(SPICE_ROUTE_STOPS[7].name.includes('Venesia'));
   });
 
   test('Spice Route segments reference valid stop IDs', () => {
@@ -47,7 +47,7 @@ describe('Curriculum Data Integrity', () => {
     assert.equal(INDONESIA_SPICE_REGIONS.length, 4);
     assert.deepEqual(
       INDONESIA_SPICE_REGIONS.map((r) => r.name),
-      ['Lampung', 'Bangka Belitung', 'Ternate and Tidore', 'Banda Islands']
+      ['Lampung', 'Bangka Belitung', 'Ternate dan Tidore', 'Kepulauan Banda']
     );
   });
 

@@ -7,42 +7,42 @@ import { MuseumImage } from './MuseumImage';
 const TRANSFORMATION_STAGES = [
   {
     step: '01',
-    title: 'Traditional Hand Production',
-    detail: 'Artisans spun thread and wove cloth in small workshops or homes using human and water power.',
+    title: 'Produksi Tangan Tradisional',
+    detail: 'Perajin memintal benang dan menenun kain di bengkel kecil atau rumah dengan tenaga manusia dan air.',
   },
   {
     step: '02',
-    title: 'Steam Engine',
-    detail: 'James Watt’s improved steam engine converted coal heat into reliable mechanical energy.',
+    title: 'Mesin Uap',
+    detail: 'Mesin uap yang disempurnakan James Watt mengubah energi panas batu bara menjadi tenaga mekanis yang andal.',
   },
   {
     step: '03',
-    title: 'Mechanized Factories',
-    detail: 'Powered spinning frames and looms concentrated production inside dedicated industrial mills.',
+    title: 'Pabrik Mekanis',
+    detail: 'Mesin pemintal dan alat tenun bertenaga uap memusatkan produksi di dalam pabrik industri modern.',
   },
   {
     step: '04',
-    title: 'Mass Production',
-    detail: 'Output multiplied rapidly, lowering per-unit costs and creating vast surpluses.',
+    title: 'Produksi Massal',
+    detail: 'Hasil produksi berlipat ganda dengan cepat, menekan biaya per unit, dan menghasilkan surplus besar.',
   },
   {
     step: '05',
-    title: 'International Expansion',
-    detail: 'Factories required overseas raw materials and new global markets to sell finished goods.',
+    title: 'Ekspansi Internasional',
+    detail: 'Pabrik memerlukan pasokan bahan baku dari luar negeri serta pasar dunia baru untuk menjual barang jadi.',
   },
 ];
 
 const BRITAIN_REASONS = [
-  'Abundant coal and iron deposits located near navigable waterways',
-  'Political stability and property laws supporting long-term investment',
-  'Accumulated commercial capital from colonial and maritime trade',
-  'Active scientific societies and practical engineering knowledge',
-  'James Watt’s steam engine unlocking continuous mechanical power',
+  'Cadangan batu bara dan bijih besi melimpah di dekat jalur transportasi air',
+  'Stabilitas politik serta kepastian hukum hak milik yang mendukung investasi jangka panjang',
+  'Akumulasi modal dagang dari perdagangan kolonial dan pelayaran maritim',
+  'Komunitas ilmiah aktif dan pengetahuan teknik rekayasa yang praktis',
+  'Penemuan mesin uap James Watt yang menghadirkan tenaga mekanis berkesinambungan',
 ];
 
 export const IndustrialRevolution: React.FC = () => {
   const [activeStage, setActiveStage] = useState(1);
-  const [selectedNode, setSelectedNode] = useState(INDUSTRIAL_NODES[2]); // Steam Engine default
+  const [selectedNode, setSelectedNode] = useState(INDUSTRIAL_NODES[2]);
 
   return (
     <section
@@ -50,24 +50,24 @@ export const IndustrialRevolution: React.FC = () => {
       className="py-20 md:py-28 bg-[#071426] text-[#F8F5EE] border-t border-[#D6A84F]/15"
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-8">
-        {/* Header + Archival Illustration */}
+        {/* Tajuk + Ilustrasi Sejarah */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
           <div className="lg:col-span-6">
             <p className="text-xs tracking-widest uppercase text-[#D6A84F] font-medium mb-3">
-              08 · 18th-Century Britain
+              08 · Inggris Abad ke-18
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight mb-5">
-              The Industrial Revolution & Global Expansion
+              Revolusi Industri & Ekspansi Global
             </h2>
             <p className="text-base text-[#F1E8D5]/80 leading-relaxed mb-6">
-              Beginning in 18th-century Britain, mechanized steam power transformed
-              local workshops into mass-producing factories—reshaping global trade
-              around raw materials and overseas markets.
+              Berawal di Inggris pada abad ke-18, mesin bertenaga uap mengubah bengkel
+              kerajinan lokal menjadi pabrik produksi massal—membentuk ulang tatanan
+              perdagangan global berbasis bahan mentah dan pasar ekspor luar negeri.
             </p>
 
             <div className="bg-[#102A43]/70 border border-[#D6A84F]/25 rounded p-5">
               <h3 className="font-serif text-lg font-semibold text-[#D6A84F] mb-2.5">
-                Why It Began in Britain
+                Mengapa Bermula di Inggris
               </h3>
               <ul className="space-y-1.5 text-sm text-[#F1E8D5]/85">
                 {BRITAIN_REASONS.map((reason) => (
@@ -81,21 +81,21 @@ export const IndustrialRevolution: React.FC = () => {
             <figure className="rounded overflow-hidden border border-[#D6A84F]/30 bg-[#102A43]">
               <MuseumImage
                 src={MUSEUM_ASSETS.industrialMill}
-                alt="Archival illustration of an 18th-century British steam-powered mill and coal carts"
-                caption="18th-Century British Steam-Powered Mill"
+                alt="Ilustrasi arsip pabrik tekstil bertenaga uap dan gerobak batu bara Inggris abad ke-18"
+                caption="Pabrik Bertenaga Uap Inggris Abad ke-18"
                 className="w-full h-64 sm:h-72 object-cover"
               />
               <figcaption className="px-4 py-2.5 text-xs font-serif italic text-[#F1E8D5]/75 border-t border-[#D6A84F]/15">
-                Fig. 2 — Coal-fired steam beam engine driving a mechanized British textile mill.
+                Gbr. 2 — Mesin uap berbahan bakar batu bara menggerakkan pabrik tekstil mekanis di Inggris.
               </figcaption>
             </figure>
           </div>
         </div>
 
-        {/* Visual Transformation Timeline */}
+        {/* Lini Masa Transformasi Visual */}
         <div className="mb-14">
           <div className="text-xs uppercase tracking-widest text-[#D6A84F] font-semibold mb-4">
-            Transformation Sequence · Click Any Stage
+            Urutan Transformasi · Klik Setiap Tahap
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {TRANSFORMATION_STAGES.map((stage, idx) => {
@@ -116,7 +116,7 @@ export const IndustrialRevolution: React.FC = () => {
                       active ? 'text-[#071426]/80 font-semibold' : 'text-[#D6A84F]'
                     }`}
                   >
-                    STAGE {stage.step}
+                    TAHAP {stage.step}
                   </div>
                   <div className="font-serif text-base font-semibold mb-1.5">
                     {stage.title}
@@ -134,25 +134,23 @@ export const IndustrialRevolution: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive Factory Diagram */}
+        {/* Diagram Sistem Pabrik Interaktif */}
         <div className="bg-[#102A43]/60 border border-[#D6A84F]/25 rounded p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#F1E8D5]/10">
             <div>
               <h3 className="font-serif text-2xl font-semibold text-[#F8F5EE] flex items-center gap-2">
                 <Factory className="w-5 h-5 text-[#D6A84F]" aria-hidden="true" />
-                <span>Interactive Industrial Factory System</span>
+                <span>Sistem Pabrik Industri Interaktif</span>
               </h3>
               <p className="text-sm text-[#F1E8D5]/75 mt-1">
-                Click any component inside the diagram to see how fuel, machinery, raw materials, and global trade connected.
+                Klik komponen di dalam diagram untuk melihat keterkaitan energi, mesin, bahan mentah, dan perdagangan dunia.
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* SVG Interactive Factory Diagram */}
             <div className="lg:col-span-7 bg-[#071426] rounded border border-[#D6A84F]/25 p-4 overflow-x-auto">
               <svg viewBox="0 0 840 380" className="w-full min-w-[540px] h-auto">
-                {/* Connecting Flow Lines */}
                 <path
                   d="M110 265 L245 265 L390 165 L560 165 L730 165"
                   fill="none"
@@ -168,7 +166,6 @@ export const IndustrialRevolution: React.FC = () => {
                   strokeDasharray="5 5"
                 />
 
-                {/* Animated energy/goods pulse */}
                 <motion.circle
                   r="6"
                   fill="#D6A84F"
@@ -179,7 +176,6 @@ export const IndustrialRevolution: React.FC = () => {
                   transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
                 />
 
-                {/* Animated rotating gear inside steam engine */}
                 <g transform="translate(390, 165)">
                   <motion.g
                     animate={{ rotate: 360 }}
@@ -198,7 +194,6 @@ export const IndustrialRevolution: React.FC = () => {
                   </motion.g>
                 </g>
 
-                {/* Interactive Nodes */}
                 {INDUSTRIAL_NODES.map((node) => {
                   const active = node.id === selectedNode.id;
                   return (
@@ -244,7 +239,6 @@ export const IndustrialRevolution: React.FC = () => {
               </svg>
             </div>
 
-            {/* Selected Node Explanation */}
             <div className="lg:col-span-5 bg-[#071426] border border-[#D6A84F]/30 rounded p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#D6A84F] font-semibold mb-2">
@@ -265,7 +259,7 @@ export const IndustrialRevolution: React.FC = () => {
                 <div className="space-y-4 text-sm">
                   <div>
                     <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-1">
-                      Role in Industrialization
+                      Peran dalam Industrialisasi
                     </div>
                     <p className="text-[#F1E8D5]/85 leading-relaxed">
                       {selectedNode.explanation}
@@ -274,7 +268,7 @@ export const IndustrialRevolution: React.FC = () => {
 
                   <div className="pt-3 border-t border-[#F1E8D5]/10">
                     <div className="text-xs uppercase tracking-wider text-[#4D9A96] font-semibold mb-1">
-                      Impact on Global Trade
+                      Dampak bagi Perdagangan Dunia
                     </div>
                     <p className="text-[#F1E8D5]/85 leading-relaxed">
                       {selectedNode.tradeImpact}

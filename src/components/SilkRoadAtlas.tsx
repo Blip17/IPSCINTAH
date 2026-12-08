@@ -130,7 +130,7 @@ export const SilkRoadAtlas: React.FC = () => {
       })
         .bindTooltip(
           `<strong>${stop.number}. ${stop.name}</strong><br/>${
-            stop.type === 'land' ? 'Land Silk Road' : 'Maritime Silk Road'
+            stop.type === 'land' ? 'Jalur Sutra Darat' : 'Jalur Sutra Maritim'
           }`,
           { className: 'museum-tooltip', direction: 'top', offset: [0, -12] }
         )
@@ -287,17 +287,17 @@ export const SilkRoadAtlas: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs tracking-widest uppercase text-[#D6A84F] font-medium mb-3">
-              03 · Overland & Oceanic Networks
+              03 · Jaringan Darat & Samudra
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
-              The Silk Road: Land & Maritime Corridors
+              Jalur Sutra: Koridor Darat & Maritim
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#F1E8D5]/80 max-w-xl leading-relaxed">
-            Distinguish between the overland caravan trails stretching from Chang’an to
-            Constantinople and the maritime sea lanes sailing from Guangzhou through the
-            Strait of Malacca to the Red Sea.
+            Bedakan antara jalur kafilah darat yang membentang dari Chang’an menuju
+            Konstantinopel dengan jalur laut maritim yang berlayar dari Guangzhou melewati
+            Selat Malaka menuju Laut Merah.
           </p>
         </div>
 
@@ -316,7 +316,7 @@ export const SilkRoadAtlas: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#071426] bg-[#D6A84F] hover:bg-[#E2BA6A] rounded transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span>{isPlaying ? 'Pause Journey' : 'Play Journey'}</span>
+              <span>{isPlaying ? 'Jeda Perjalanan' : 'Putar Perjalanan'}</span>
             </button>
 
             <button
@@ -330,7 +330,7 @@ export const SilkRoadAtlas: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#F1E8D5] bg-[#071426] border border-[#D6A84F]/30 rounded hover:border-[#D6A84F] cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Map</span>
+              <span>Atur Ulang Peta</span>
             </button>
 
             <button
@@ -344,16 +344,16 @@ export const SilkRoadAtlas: React.FC = () => {
               }`}
             >
               <MousePointerClick className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{wheelZoomEnabled ? 'Wheel Zoom On' : 'Wheel Zoom Off'}</span>
+              <span>{wheelZoomEnabled ? 'Zoom Gulir Aktif' : 'Zoom Gulir Nonaktif'}</span>
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-1 p-1 bg-[#071426] rounded border border-[#D6A84F]/25">
             {(
               [
-                { id: 'both', label: 'Compare Both Routes' },
-                { id: 'land', label: 'Land Silk Road (1–8)' },
-                { id: 'maritime', label: 'Maritime Silk Road (9–14)' },
+                { id: 'both', label: 'Bandingkan Kedua Jalur' },
+                { id: 'land', label: 'Jalur Sutra Darat (1–8)' },
+                { id: 'maritime', label: 'Jalur Sutra Maritim (9–14)' },
               ] as const
             ).map((tab) => (
               <button
@@ -388,7 +388,7 @@ export const SilkRoadAtlas: React.FC = () => {
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomIn()}
-                aria-label="Zoom in Silk Road map"
+                aria-label="Perbesar peta Jalur Sutra"
                 className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
@@ -396,7 +396,7 @@ export const SilkRoadAtlas: React.FC = () => {
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomOut()}
-                aria-label="Zoom out Silk Road map"
+                aria-label="Perkecil peta Jalur Sutra"
                 className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
@@ -406,11 +406,11 @@ export const SilkRoadAtlas: React.FC = () => {
             <div className="hidden sm:flex absolute bottom-4 left-4 z-[400] bg-[#071426]/95 border border-[#D6A84F]/30 rounded px-3.5 py-2.5 text-xs text-[#F1E8D5] flex-wrap gap-4">
               <span className="inline-flex items-center gap-2">
                 <span className="w-5 border-t-2 border-dashed border-[#B65A4A]" />
-                Land Silk Road (1–8)
+                Jalur Sutra Darat (1–8)
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="w-5 border-t-2 border-dashed border-[#4D9A96]" />
-                Maritime Silk Road (9–14)
+                Jalur Sutra Maritim (9–14)
               </span>
             </div>
           </div>
@@ -424,11 +424,11 @@ export const SilkRoadAtlas: React.FC = () => {
                   }`}
                 >
                   {selectedStop.type === 'land'
-                    ? 'A. Land Silk Road'
-                    : 'B. Maritime Silk Road'}
+                    ? 'A. Jalur Sutra Darat'
+                    : 'B. Jalur Sutra Maritim'}
                 </span>
                 <span className="font-mono tabular-nums text-[#F1E8D5]/65">
-                  STOP {String(selectedStop.number).padStart(2, '0')} / 14
+                  TITIK {String(selectedStop.number).padStart(2, '0')} / 14
                 </span>
               </div>
 
@@ -446,8 +446,8 @@ export const SilkRoadAtlas: React.FC = () => {
                   }
                   alt={
                     selectedStop.type === 'land'
-                      ? 'Silk Road desert merchant caravan'
-                      : 'Maritime trading ship navigating sea corridor'
+                      ? 'Kafilah pedagang Jalur Sutra melintasi gurun'
+                      : 'Kapal dagang maritim melintasi koridor laut'
                   }
                   caption={selectedStop.name}
                   className="w-full h-36 object-cover"
@@ -457,21 +457,21 @@ export const SilkRoadAtlas: React.FC = () => {
               <div className="space-y-3.5 text-sm">
                 <div>
                   <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-0.5">
-                    Historical Function
+                    Fungsi Sejarah
                   </div>
                   <p className="text-[#F8F5EE] leading-relaxed">{selectedStop.role}</p>
                 </div>
 
                 <div>
                   <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-0.5">
-                    Traded Goods
+                    Barang Dagangan
                   </div>
                   <p className="text-[#F1E8D5]/85">{selectedStop.goods.join(' · ')}</p>
                 </div>
 
                 <div>
                   <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-0.5">
-                    Geographical Setting
+                    Kondisi Geografis
                   </div>
                   <p className="text-[#F1E8D5]/80 leading-relaxed">
                     {selectedStop.geographyNote}
@@ -522,28 +522,28 @@ export const SilkRoadAtlas: React.FC = () => {
             <div className="flex items-center gap-2.5 text-[#B65A4A] mb-3">
               <Mountain className="w-5 h-5" aria-hidden="true" />
               <h3 className="font-serif text-xl font-semibold text-[#F8F5EE]">
-                Land Silk Road: Advantages & Challenges
+                Jalur Sutra Darat: Keunggulan & Tantangan
               </h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-1.5">
-                  Advantages
+                  Keunggulan
                 </div>
                 <ul className="space-y-1.5 text-[#F1E8D5]/85">
-                  <li>· Connects inland empires directly without ocean voyages.</li>
-                  <li>· Oasis towns (Dunhuang, Kashgar, Samarkand) fostered cultural & technological exchange.</li>
-                  <li>· Well-suited for lightweight, high-value cargo like silk rolls and paper.</li>
+                  <li>· Menghubungkan kerajaan pedalaman secara langsung tanpa pelayaran samudra.</li>
+                  <li>· Kota oasis (Dunhuang, Kashgar, Samarkand) mendorong pertukaran budaya & teknologi.</li>
+                  <li>· Cocok untuk muatan ringan bernilai tinggi seperti gulungan sutra dan kertas.</li>
                 </ul>
               </div>
               <div>
                 <div className="text-xs uppercase tracking-wider text-[#B65A4A] font-semibold mb-1.5">
-                  Challenges
+                  Tantangan
                 </div>
                 <ul className="space-y-1.5 text-[#F1E8D5]/80">
-                  <li>· Harsh deserts (Taklamakan) and high mountain passes.</li>
-                  <li>· Limited camel/pack-animal cargo capacity compared with ships.</li>
-                  <li>· Multiple tolls and bandit risks across changing kingdoms.</li>
+                  <li>· Gurun ganas (Taklamakan) dan celah pegunungan tinggi yang dingin.</li>
+                  <li>· Kapasitas muat unta/hewan beban jauh lebih terbatas dibanding kapal laut.</li>
+                  <li>· Banyaknya pungutan cukai perbatasan dan ancaman perampok di berbagai wilayah.</li>
                 </ul>
               </div>
             </div>
@@ -553,28 +553,28 @@ export const SilkRoadAtlas: React.FC = () => {
             <div className="flex items-center gap-2.5 text-[#4D9A96] mb-3">
               <Anchor className="w-5 h-5" aria-hidden="true" />
               <h3 className="font-serif text-xl font-semibold text-[#F8F5EE]">
-                Maritime Silk Road: Advantages & Challenges
+                Jalur Sutra Maritim: Keunggulan & Tantangan
               </h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-1.5">
-                  Advantages
+                  Keunggulan
                 </div>
                 <ul className="space-y-1.5 text-[#F1E8D5]/85">
-                  <li>· Ships carry far heavier, bulkier cargo such as ceramics and spices.</li>
-                  <li>· Predictable seasonal monsoon winds lowered long-distance transport costs.</li>
-                  <li>· Fewer territorial border taxes than overland caravan corridors.</li>
+                  <li>· Kapal mengangkut muatan jauh lebih berat dan banyak seperti keramik dan rempah.</li>
+                  <li>· Angin muson yang teratur menekan biaya pengangkutan jarak jauh.</li>
+                  <li>· Lebih sedikit pungutan pajak wilayah darat dibanding koridor kafilah.</li>
                 </ul>
               </div>
               <div>
                 <div className="text-xs uppercase tracking-wider text-[#4D9A96] font-semibold mb-1.5">
-                  Challenges
+                  Tantangan
                 </div>
                 <ul className="space-y-1.5 text-[#F1E8D5]/80">
-                  <li>· Storms, reefs, and seasonal wind waits in port cities.</li>
-                  <li>· Piracy threats near narrow passages such as the Strait of Malacca.</li>
-                  <li>· Requires strong shipbuilding, navigation, and safe harbor logistics.</li>
+                  <li>· Badai laut, karang berbahaya, dan waktu tunggu angin muson di pelabuhan.</li>
+                  <li>· Ancaman bajak laut di perairan sempit seperti Selat Malaka.</li>
+                  <li>· Menuntut kapal tangguh, keahlian navigasi, serta logistik pelabuhan yang aman.</li>
                 </ul>
               </div>
             </div>

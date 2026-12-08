@@ -179,7 +179,7 @@ function createMerchantShipMesh(hullColor: number, sailColor: number): THREE.Gro
 export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [activeRegionLabel, setActiveRegionLabel] = useState(
-    'Maluku → Venice · Maritime Spice Route'
+    'Maluku → Venesia · Jalur Rempah Maritim'
   );
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
@@ -495,9 +495,9 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);
 
     const regionNames = [
-      'Maluku → Venice · Maritime Spice Route',
-      'Chang’an → Constantinople · Land Silk Road',
-      'Guangzhou → Jeddah · Maritime Silk Road',
+      'Maluku → Venesia · Jalur Rempah Maritim',
+      'Chang’an → Konstantinopel · Jalur Sutra Darat',
+      'Guangzhou → Jeddah · Jalur Sutra Maritim',
     ];
     let lastRegionIndex = 0;
 
@@ -650,7 +650,7 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
           <div
             ref={mountRef}
             className="w-full h-full"
-            aria-label="Interactive 3D globe showing historical global trade routes"
+            aria-label="Bola dunia 3D interaktif yang menampilkan jalur perdagangan bersejarah dunia"
           />
         )}
 
@@ -668,23 +668,23 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
       <div className="relative z-10 max-w-[1360px] mx-auto w-full px-5 md:px-8 py-14 md:py-24 pointer-events-none">
         <div className="max-w-2xl pointer-events-auto">
           <div className="flex flex-wrap items-center gap-3 text-xs tracking-widest uppercase text-[#D6A84F] font-medium mb-6">
-            <span>Grade 9 Social Studies (IPS)</span>
+            <span>Ilmu Pengetahuan Sosial (IPS) Kelas 9</span>
             <span aria-hidden="true">·</span>
-            <span>Interactive Digital Museum & Atlas</span>
+            <span>Museum Digital & Atlas Interaktif</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-[4.25rem] font-semibold leading-[1.05] tracking-tight text-[#F8F5EE] mb-6">
-            THE WORLD OF TRADE
+            DUNIA PERDAGANGAN
           </h1>
 
           <p className="font-serif italic text-xl sm:text-2xl text-[#F1E8D5] mb-5">
-            From the Spice Islands to the Global Economy.
+            Dari Kepulauan Rempah Menuju Ekonomi Global.
           </p>
 
           <p className="text-base sm:text-lg text-[#F1E8D5]/80 leading-relaxed max-w-xl mb-10">
-            Trace how aromatic cloves from Maluku, silk caravans across Central Asia,
-            industrial steam power, and modern digital commerce connected continents,
-            shaped empires, and transformed everyday life.
+            Telusuri bagaimana cengkeh harum dari Maluku, kafilah sutra di Asia Tengah,
+            tenaga uap industri, dan perdagangan digital modern menghubungkan berbagai
+            benua, membentuk peradaban, serta mengubah kehidupan sehari-hari.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 mb-12">
@@ -694,7 +694,7 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
               className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-semibold text-[#071426] bg-[#D6A84F] hover:bg-[#E2BA6A] rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F5EE]"
             >
               <Ship className="w-4 h-4" aria-hidden="true" />
-              <span>Explore the Spice Route</span>
+              <span>Jelajahi Jalur Rempah</span>
             </button>
 
             <button
@@ -703,7 +703,7 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
               className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-[#F8F5EE] bg-[#102A43] hover:bg-[#193D5E] border border-[#D6A84F]/40 rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A84F]"
             >
               <Compass className="w-4 h-4 text-[#D6A84F]" aria-hidden="true" />
-              <span>Discover the Silk Road</span>
+              <span>Telusuri Jalur Sutra</span>
             </button>
 
             <button
@@ -712,7 +712,7 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
               className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-[#F1E8D5] bg-[#071426]/90 hover:bg-[#102A43] border border-[#4D9A96]/60 rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D9A96]"
             >
               <Globe2 className="w-4 h-4 text-[#4D9A96]" aria-hidden="true" />
-              <span>Understand Global Trade</span>
+              <span>Pahami Perdagangan Global</span>
             </button>
           </div>
 
@@ -720,21 +720,21 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
             <div className="flex flex-wrap items-center gap-5">
               <span className="inline-flex items-center gap-2">
                 <span className="w-3 h-0.5 bg-[#D6A84F] inline-block" aria-hidden="true" />
-                Spice Route
+                Jalur Rempah
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="w-3 h-0.5 bg-[#B65A4A] inline-block" aria-hidden="true" />
-                Land Silk Road
+                Jalur Sutra Darat
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="w-3 h-0.5 bg-[#4D9A96] inline-block" aria-hidden="true" />
-                Maritime Silk Road
+                Jalur Sutra Maritim
               </span>
             </div>
 
             <div className="flex items-center gap-2 text-[#D6A84F]">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Drag globe to rotate · {activeRegionLabel}</span>
+              <span>Geser bola dunia untuk memutar · {activeRegionLabel}</span>
             </div>
           </div>
         </div>
@@ -743,10 +743,10 @@ export const HeroGlobe: React.FC<HeroGlobeProps> = ({ onNavigate }) => {
       <button
         type="button"
         onClick={() => onNavigate('spice-route')}
-        aria-label="Scroll to the Interactive Spice Route Atlas"
+        aria-label="Gulir ke Atlas Interaktif Jalur Rempah"
         className="hidden md:flex items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 px-4 py-2 text-xs tracking-widest uppercase text-[#F1E8D5]/75 hover:text-[#D6A84F] bg-[#071426]/90 border border-[#D6A84F]/25 rounded transition-colors cursor-pointer"
       >
-        <span>Enter Atlas</span>
+        <span>Buka Atlas</span>
         <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
     </section>

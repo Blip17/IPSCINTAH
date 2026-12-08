@@ -36,11 +36,11 @@ type LayerKey =
   | 'connections';
 
 const LAYER_OPTIONS: { key: LayerKey; label: string }[] = [
-  { key: 'routes', label: 'Trade routes' },
-  { key: 'production', label: 'Spice production regions' },
-  { key: 'ports', label: 'Major ports' },
-  { key: 'geography', label: 'Maritime geography' },
-  { key: 'connections', label: 'Historical trade connections' },
+  { key: 'routes', label: 'Jalur dagang' },
+  { key: 'production', label: 'Wilayah penghasil rempah' },
+  { key: 'ports', label: 'Pelabuhan utama' },
+  { key: 'geography', label: 'Geografi maritim' },
+  { key: 'connections', label: 'Koneksi niaga historis' },
 ];
 
 export const SpiceRouteAtlas: React.FC = () => {
@@ -142,11 +142,11 @@ export const SpiceRouteAtlas: React.FC = () => {
     layersRef.current = groups;
 
     const geoLabels: { coords: [number, number]; text: string }[] = [
-      { coords: [-10, 78], text: 'INDIAN OCEAN · MONSOON CORRIDOR' },
-      { coords: [12, 114], text: 'SOUTH CHINA SEA' },
-      { coords: [14, 62], text: 'ARABIAN SEA' },
-      { coords: [35, 18], text: 'MEDITERRANEAN SEA' },
-      { coords: [-4, 120], text: 'NUSANTARA ARCHIPELAGO' },
+      { coords: [-10, 78], text: 'SAMUDRA HINDIA · KORIDOR MUSON' },
+      { coords: [12, 114], text: 'LAUT TIONGKOK SELATAN' },
+      { coords: [14, 62], text: 'LAUT ARAB' },
+      { coords: [35, 18], text: 'LAUT MEDITERANIA' },
+      { coords: [-4, 120], text: 'KEPULAUAN NUSANTARA' },
     ];
     geoLabels.forEach((lbl) => {
       L.marker(lbl.coords, {
@@ -197,9 +197,9 @@ export const SpiceRouteAtlas: React.FC = () => {
     });
 
     const prodZones: { coords: [number, number]; radius: number; label: string }[] = [
-      { coords: [-1.8, 128.0], radius: 380000, label: 'Maluku Spice Homeland (Cloves & Nutmeg)' },
-      { coords: [-3.8, 105.8], radius: 260000, label: 'Sumatra Pepper Belt' },
-      { coords: [10.8, 76.2], radius: 220000, label: 'Malabar Pepper Coast' },
+      { coords: [-1.8, 128.0], radius: 380000, label: 'Asal Rempah Maluku (Cengkeh & Pala)' },
+      { coords: [-3.8, 105.8], radius: 260000, label: 'Sabuk Lada Sumatra' },
+      { coords: [10.8, 76.2], radius: 220000, label: 'Pesisir Lada Malabar' },
     ];
     prodZones.forEach((zone) => {
       L.circle(zone.coords, {
@@ -273,11 +273,11 @@ export const SpiceRouteAtlas: React.FC = () => {
       });
 
     const shipA = L.marker(mainVoyagePoints[0], {
-      icon: makeShipIcon('Spice Merchant Vessel'),
+      icon: makeShipIcon('Kapal Dagang Rempah'),
       interactive: false,
     }).addTo(groups.ships);
     const shipB = L.marker(mainVoyagePoints[Math.floor(mainVoyagePoints.length / 2)], {
-      icon: makeShipIcon('Indian Ocean Vessel'),
+      icon: makeShipIcon('Kapal Pelayaran Samudra Hindia'),
       interactive: false,
     }).addTo(groups.ships);
 
@@ -461,21 +461,21 @@ export const SpiceRouteAtlas: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs tracking-widest uppercase text-[#D6A84F] font-medium mb-3">
-              01 · Maritime Trade Atlas
+              01 · Atlas Perdagangan Maritim
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F8F5EE] leading-tight">
-              The Interactive Spice Route
+              Peta Interaktif Jalur Rempah
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#F1E8D5]/75 max-w-xl leading-relaxed">
-            Click any numbered port from Maluku to Venice, toggle historical map layers,
-            or launch the guided voyage to trace how Nusantara’s aromatic spices crossed
-            the Indian Ocean and Mediterranean.
+            Klik pelabuhan bernomor dari Maluku hingga Venesia, aktifkan atau matikan
+            lapisan peta sejarah, atau jalankan pelayaran terpandu untuk menelusuri
+            bagaimana rempah harum Nusantara melintasi Samudra Hindia dan Mediterania.
           </p>
         </div>
 
-        {/* Atlas Control Bar */}
+        {/* Bilah Kontrol Atlas */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-[#D6A84F]/20">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -486,12 +486,12 @@ export const SpiceRouteAtlas: React.FC = () => {
               {isPlaying ? (
                 <>
                   <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Pause Journey</span>
+                  <span>Jeda Pelayaran</span>
                 </>
               ) : (
                 <>
                   <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Play Journey</span>
+                  <span>Putar Perjalanan</span>
                 </>
               )}
             </button>
@@ -502,7 +502,7 @@ export const SpiceRouteAtlas: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#F1E8D5] bg-[#102A43] hover:bg-[#193D5E] border border-[#D6A84F]/30 rounded transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset Map</span>
+              <span>Atur Ulang Peta</span>
             </button>
 
             <button
@@ -516,14 +516,14 @@ export const SpiceRouteAtlas: React.FC = () => {
               }`}
             >
               <MousePointerClick className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{wheelZoomEnabled ? 'Wheel Zoom On' : 'Wheel Zoom Off'}</span>
+              <span>{wheelZoomEnabled ? 'Zoom Gulir Aktif' : 'Zoom Gulir Nonaktif'}</span>
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs text-[#F1E8D5]/65 mr-1">
               <Layers className="w-3.5 h-3.5 text-[#D6A84F]" aria-hidden="true" />
-              <span>Layers:</span>
+              <span>Lapisan:</span>
             </span>
             {LAYER_OPTIONS.map((layer) => {
               const active = activeLayers[layer.key];
@@ -557,7 +557,7 @@ export const SpiceRouteAtlas: React.FC = () => {
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomIn()}
-                aria-label="Zoom in map"
+                aria-label="Perbesar peta"
                 className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
@@ -565,7 +565,7 @@ export const SpiceRouteAtlas: React.FC = () => {
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomOut()}
-                aria-label="Zoom out map"
+                aria-label="Perkecil peta"
                 className="w-10 h-10 flex items-center justify-center bg-[#071426]/95 text-[#F8F5EE] border border-[#D6A84F]/40 rounded hover:border-[#D6A84F] cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
@@ -575,31 +575,31 @@ export const SpiceRouteAtlas: React.FC = () => {
             <div className="hidden sm:block absolute bottom-4 left-4 z-[400] bg-[#071426]/95 border border-[#D6A84F]/30 rounded px-3.5 py-2.5 text-xs text-[#F1E8D5] space-y-1.5 max-w-xs">
               <div className="font-semibold text-[#D6A84F] flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Atlas Legend</span>
+                <span>Legenda Atlas</span>
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-4 border-t-2 border-dashed border-[#D6A84F]" />
-                  Primary Spice Route
+                  Jalur Rempah Utama
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#B65A4A]/60 border border-[#B65A4A]" />
-                  Production Belt
+                  Sabuk Produksi
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Ship className="w-3 h-3 text-[#D6A84F]" />
-                  Active Merchant Vessel
+                  Kapal Niaga Aktif
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-4 border-t border-dashed border-[#4D9A96]" />
-                  Monsoon Winds
+                  Angin Muson
                 </span>
               </div>
             </div>
 
             {isPlaying && (
               <div className="absolute top-4 left-4 z-[400] bg-[#071426]/95 border border-[#D6A84F] rounded px-3.5 py-2 text-xs text-[#F8F5EE]">
-                Guided Voyage · Stop {selectedStop.order} of 8:{' '}
+                Pelayaran Terpandu · Titik {selectedStop.order} dari 8:{' '}
                 <strong>{selectedStop.name}</strong>
               </div>
             )}
@@ -609,7 +609,7 @@ export const SpiceRouteAtlas: React.FC = () => {
             <div>
               <div className="flex items-center justify-between text-xs text-[#D6A84F] mb-2">
                 <span className="font-mono tabular-nums">
-                  STOP 0{selectedStop.order} / 08
+                  TITIK 0{selectedStop.order} / 08
                 </span>
                 <span>{selectedStop.region}</span>
               </div>
@@ -623,8 +623,8 @@ export const SpiceRouteAtlas: React.FC = () => {
                   <div className="relative rounded overflow-hidden border border-[#D6A84F]/30 bg-[#071426]">
                     <MuseumImage
                       src={MUSEUM_ASSETS.malukuSpices}
-                      alt="Archival botanical illustration of Maluku cloves and nutmeg"
-                      caption="Maluku Cloves & Nutmeg"
+                      alt="Ilustrasi botani arsip cengkeh dan pala Maluku"
+                      caption="Cengkeh & Pala Maluku"
                       className="w-full h-36 object-cover"
                     />
                   </div>
@@ -636,14 +636,14 @@ export const SpiceRouteAtlas: React.FC = () => {
               <div className="space-y-4 text-sm">
                 <div>
                   <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-1">
-                    Historical Role
+                    Peran Sejarah
                   </div>
                   <p className="text-[#F8F5EE] leading-relaxed">{selectedStop.role}</p>
                 </div>
 
                 <div>
                   <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-1">
-                    Key Commodities
+                    Komoditas Utama
                   </div>
                   <p className="text-[#F1E8D5]/85">
                     {selectedStop.products.join(' · ')}
@@ -652,7 +652,7 @@ export const SpiceRouteAtlas: React.FC = () => {
 
                 <div>
                   <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-1">
-                    Geographical Importance
+                    Arti Penting Geografis
                   </div>
                   <p className="text-[#F1E8D5]/80 leading-relaxed">
                     {selectedStop.geographicalImportance}
@@ -661,7 +661,7 @@ export const SpiceRouteAtlas: React.FC = () => {
 
                 <div>
                   <div className="text-xs uppercase tracking-wider text-[#D6A84F] font-semibold mb-1">
-                    Route Connection
+                    Hubungan Jalur Dagang
                   </div>
                   <p className="text-[#F1E8D5]/80 leading-relaxed">
                     {selectedStop.relationship}
@@ -684,12 +684,12 @@ export const SpiceRouteAtlas: React.FC = () => {
                   >
                     {expandedDetail ? (
                       <>
-                        <span>Show less context</span>
+                        <span>Tampilkan lebih ringkas</span>
                         <ChevronUp className="w-3.5 h-3.5" />
                       </>
                     ) : (
                       <>
-                        <span>Read historical note</span>
+                        <span>Baca catatan sejarah</span>
                         <ChevronDown className="w-3.5 h-3.5" />
                       </>
                     )}
@@ -701,7 +701,7 @@ export const SpiceRouteAtlas: React.FC = () => {
             <div className="mt-6 pt-4 border-t border-[#D6A84F]/20">
               <div className="text-[11px] text-[#F1E8D5]/60 mb-2 flex items-center gap-1.5">
                 <Anchor className="w-3 h-3 text-[#D6A84F]" aria-hidden="true" />
-                <span>Select any stop along the route:</span>
+                <span>Pilih titik persinggahan di sepanjang jalur:</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {SPICE_ROUTE_STOPS.map((stop) => {

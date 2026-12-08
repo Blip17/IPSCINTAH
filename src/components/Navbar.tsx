@@ -6,11 +6,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { id: 'spice-route', label: 'Spice Route' },
-  { id: 'silk-road', label: 'Silk Road' },
-  { id: 'international-trade', label: 'Trade Economics' },
-  { id: 'industrial-revolution', label: 'History & Policy' },
-  { id: 'digital-commerce', label: 'Digital Era' },
+  { id: 'spice-route', label: 'Jalur Rempah' },
+  { id: 'silk-road', label: 'Jalur Sutra' },
+  { id: 'international-trade', label: 'Ekonomi Global' },
+  { id: 'industrial-revolution', label: 'Sejarah & Kebijakan' },
+  { id: 'digital-commerce', label: 'Era Digital' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
@@ -37,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#071426]/95 border-b border-[#D6A84F]/20">
       <div className="max-w-[1360px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line wordmark */}
+        {/* Zona 1: Nama museum */}
         <a
           href="/"
           onClick={(e) => {
@@ -46,12 +46,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
           }}
           className="font-serif text-lg md:text-xl font-semibold tracking-tight text-[#F8F5EE] hover:text-[#D6A84F] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A84F]"
         >
-          The World of Trade
+          Dunia Perdagangan
         </a>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
+        {/* Zona 2: 5 tautan navigasi utama */}
         <nav
-          aria-label="Primary sections"
+          aria-label="Bagian utama"
           className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#F1E8D5]/80"
         >
           {NAV_LINKS.map((link) => (
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary CTA + mobile drawer button */}
+        {/* Zona 3: Tombol CTA & menu seluler */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -77,13 +77,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-[#071426] bg-[#D6A84F] hover:bg-[#E2BA6A] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F5EE]"
           >
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Knowledge Map</span>
+            <span>Peta Pengetahuan</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={mobileOpen}
             className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-[#F1E8D5] border border-[#D6A84F]/30 rounded hover:border-[#D6A84F] transition-colors cursor-pointer"
           >
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* Subtle reading progress hairline */}
+      {/* Garis progres membaca */}
       <div className="h-[2px] w-full bg-[#102A43]" aria-hidden="true">
         <div
           className="h-full bg-[#D6A84F] transition-[width] duration-150 ease-out"
@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         />
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Laci navigasi seluler */}
       {mobileOpen && (
         <div className="lg:hidden bg-[#071426] border-b border-[#D6A84F]/25 px-5 py-4 space-y-2">
           {NAV_LINKS.map((link) => (
@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             className="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#071426] bg-[#D6A84F] rounded cursor-pointer"
           >
             <Compass className="w-4 h-4" aria-hidden="true" />
-            <span>Open Knowledge Map</span>
+            <span>Buka Peta Pengetahuan</span>
           </button>
         </div>
       )}
