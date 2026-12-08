@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-navy-950: #071426;
+  --color-ocean-900: #102A43;
+  --color-gold-500: #D6A84F;
+  --color-parchment-200: #F1E8D5;
+  --color-ivory-50: #F8F5EE;
+  --color-teal-500: #4D9A96;
+  --color-rust-600: #B65A4A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Custom Leaflet Museum Cartography Overrides */
+.leaflet-container {
+  background: #071426;
+  font-family: var(--font-sans);
+}
+
+.leaflet-control-attribution {
+  background: rgba(7, 20, 38, 0.78) !important;
+  color: rgba(241, 232, 213, 0.6) !important;
+  font-size: 10px !important;
+  border-top-left-radius: 4px;
+}
+
+.leaflet-control-attribution a {
+  color: #D6A84F !important;
+}
+
+.museum-tooltip {
+  background: #071426 !important;
+  color: #F8F5EE !important;
+  border: 1px solid rgba(214, 168, 79, 0.45) !important;
+  border-radius: 4px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+}
+
+.museum-tooltip::before {
+  border-top-color: rgba(214, 168, 79, 0.45) !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

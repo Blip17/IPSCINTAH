@@ -1,0 +1,6 @@
+{
+  "name": "The World of Trade",
+  "description": "An Interactive Journey Through History, Geography & Global Economics — Grade 9 Indonesian Social Studies (IPS) Digital Museum & Atlas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
